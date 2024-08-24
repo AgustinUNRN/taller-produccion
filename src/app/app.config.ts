@@ -1,8 +1,40 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import {ApplicationConfig, importProvidersFrom, provideZoneChangeDetection} from '@angular/core';
+import {PreloadAllModules, provideRouter, withHashLocation, withPreloading} from '@angular/router';
 
 import { routes } from './app.routes';
+import {HttpClient, HttpClientModule, provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
+import {BrowserAnimationsModule, provideAnimations} from "@angular/platform-browser/animations";
+import {PrimeNGConfig} from "primeng/api";
+import {DatePipe, DOCUMENT} from "@angular/common";
+import {provideAnimationsAsync} from "@angular/platform-browser/animations/async";
+import {MAT_DATE_LOCALE} from "@angular/material/core";
+import {primeNgTraslation} from "./shared/prime-ng-traslation";
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes)]
+  providers: [
+    //provideEnvironmentNgxMask(),
+
+    importProvidersFrom(HttpClientModule,BrowserAnimationsModule),
+    {provide: Window, useValue: window},
+    {provide: PrimeNGConfig, useValue: primeNgTraslation()},
+    {provide: MAT_DATE_LOCALE, useValue: 'es-ES'},
+    //KeycloakService,
+    DatePipe,
+    provideRouter(routes, withPreloading(PreloadAllModules),withHashLocation()),
+    provideHttpClient(withInterceptorsFromDi()),
+    provideAnimations(),
+    //KeycloakInitializerProvider,
+    //KeycloakBearerInterceptorProvider,
+    { provide: Document, useExisting: DOCUMENT },
+    /*TranslateModule.forRoot({
+      defaultLanguage: 'ar',
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }).providers!, provideAnimationsAsync(), provideAnimationsAsync(),
+*/
+  ]
+
 };
