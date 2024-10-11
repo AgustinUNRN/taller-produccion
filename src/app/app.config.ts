@@ -8,7 +8,7 @@ import {PrimeNGConfig} from "primeng/api";
 import {DatePipe, DOCUMENT} from "@angular/common";
 import {provideAnimationsAsync} from "@angular/platform-browser/animations/async";
 import {MAT_DATE_LOCALE} from "@angular/material/core";
-import {primeNgTraslation} from "./shared/prime-ng-traslation";
+import {primeNgTraslation} from "./shared/utils/prime-ng-traslation";
 
 export const appConfig: ApplicationConfig = {
   providers: [
