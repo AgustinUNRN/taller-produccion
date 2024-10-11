@@ -6,7 +6,7 @@
 export const environment = {
   //keycloak: keycloakConfig,
   production: false,
-  baseUrl : 'http://localhost:8080/',
+  baseUrl : 'http://localhost:9500/',
 
 };
 

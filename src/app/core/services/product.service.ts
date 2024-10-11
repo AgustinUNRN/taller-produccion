@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import {Observable} from "rxjs";
 import {Injectable} from "@angular/core";
-import {queryProductsEndpoint} from "../../shared/config/api";
+import {queryMoviesEndpoint} from "../../shared/config/api";
 import {PageRequest} from "../../shared/utils/PageRequest";
 
 
@@ -14,7 +14,7 @@ export class ProductService {
   }
 
   findByName(description: string, rows: number, pageNumber: number): Observable<PageRequest> {
-    return this.http.get<PageRequest>(queryProductsEndpoint.findByDescription + description, {
+    return this.http.get<PageRequest>(queryMoviesEndpoint.findByDescription + description, {
       params: {
         rows: rows,
         page: pageNumber
@@ -24,12 +24,12 @@ export class ProductService {
 
 
   get(id: string): Observable<any> {
-    return this.http.get(queryProductsEndpoint.findById + id);
+    return this.http.get(queryMoviesEndpoint.findById + id);
   }
 
 
   page(page: number, rows: number): Observable<any> {
-    return this.http.get<any>(queryProductsEndpoint.page, {
+    return this.http.get<any>(queryMoviesEndpoint.page, {
       params: {
         page: page,
         size: rows
@@ -38,7 +38,7 @@ export class ProductService {
   }
 
   allByCommerce(id: string, rows: number, pageNumber: number) {
-    return this.http.get<any>(queryProductsEndpoint.findByCommerce + id,
+    return this.http.get<any>(queryMoviesEndpoint.findByCommerce + id,
       {
         params: {
           rows: rows,
@@ -49,7 +49,7 @@ export class ProductService {
   }
 
   allByCategory(id: string, rows: number, pageNumber: number) {
-    return this.http.get<any>(queryProductsEndpoint.findByCategory + id,
+    return this.http.get<any>(queryMoviesEndpoint.findByCategory + id,
       {
         params: {
           rows: rows,
@@ -59,7 +59,7 @@ export class ProductService {
   }
 
   allByBrand(name: string, rows: number, pageNumber: number) {
-    return this.http.get<any>(queryProductsEndpoint.findByCategory + name,
+    return this.http.get<any>(queryMoviesEndpoint.findByCategory + name,
       {
         params: {
           rows: rows,

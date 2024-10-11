@@ -3,7 +3,7 @@ import {environment} from "../../environments/environment";
 
 const query = 'query-';
 const command = 'command-';
-const productBaseUrl = 'products';
+const movieBaseUrl = 'movies';
 const productTypeBaseUrl = 'product-types';
 const unitOfMeasurementBaseUrl = 'unit-of-measurements';
 const inventoryBaseUrl = 'inventories';
@@ -47,32 +47,32 @@ export const userEndpoint = {
 
 const commerce = 'commerces';
 const category = 'categories';
-export const queryProductsEndpoint = {
-  page: environment.baseUrl + query + productBaseUrl +page,
-  sort: environment.baseUrl + query + productBaseUrl +'/page/sort',
-  filter: environment.baseUrl + query + productBaseUrl + '/filter',
-  getByBarcode: environment.baseUrl + query + productBaseUrl + '/barcode',
-  getByDescription: environment.baseUrl + query + productBaseUrl + '/description',
-  all: environment.baseUrl + query + productBaseUrl,
-  findById: environment.baseUrl + query + productBaseUrl + path,
-  generateBarcode: environment.baseUrl + query + productBaseUrl + path + barcode + path + image + path,
-  findByBarcode: environment.baseUrl + query + productBaseUrl + path + barcode + path,
-  findByDescription: environment.baseUrl + query + productBaseUrl + path + name + path,
-  getByBarcodeAndUsernameDistinct: environment.baseUrl + query + productBaseUrl + path,
-  findByBrandAndDescription: environment.baseUrl + query + productBaseUrl + path,
-  findByCommerce: environment.baseUrl + query + productBaseUrl + path + commerce + path,
-  findByCategory: environment.baseUrl + query + productBaseUrl + path + category + path ,
-  findAllOrderByPrice: environment.baseUrl + query + productBaseUrl + '/order/price',
-  findAllOrderByStock: environment.baseUrl + query + productBaseUrl + '/order/stock',
-  findAllOrderByBrand: environment.baseUrl + query + productBaseUrl + '/order/brand',
+export const queryMoviesEndpoint = {
+  page: environment.baseUrl + query + movieBaseUrl +page,
+  sort: environment.baseUrl + query + movieBaseUrl +'/page/sort',
+  filter: environment.baseUrl + query + movieBaseUrl + '/filter',
+  getByBarcode: environment.baseUrl + query + movieBaseUrl + '/barcode',
+  getByDescription: environment.baseUrl + query + movieBaseUrl + '/description',
+  all: environment.baseUrl + query + movieBaseUrl,
+  findById: environment.baseUrl + query + movieBaseUrl + path,
+  generateBarcode: environment.baseUrl + query + movieBaseUrl + path + barcode + path + image + path,
+  findByBarcode: environment.baseUrl + query + movieBaseUrl + path + barcode + path,
+  findByDescription: environment.baseUrl + query + movieBaseUrl + path + name + path,
+  getByBarcodeAndUsernameDistinct: environment.baseUrl + query + movieBaseUrl + path,
+  findByBrandAndDescription: environment.baseUrl + query + movieBaseUrl + path,
+  findByCommerce: environment.baseUrl + query + movieBaseUrl + path + commerce + path,
+  findByCategory: environment.baseUrl + query + movieBaseUrl + path + category + path ,
+  findAllOrderByPrice: environment.baseUrl + query + movieBaseUrl + '/order/price',
+  findAllOrderByStock: environment.baseUrl + query + movieBaseUrl + '/order/stock',
+  findAllOrderByBrand: environment.baseUrl + query + movieBaseUrl + '/order/brand',
 
 
 }
 export const commandProductsEndpoint = {
-  url: environment.baseUrl + command + productBaseUrl,
-  addStockByBarcode: environment.baseUrl + command + productBaseUrl+  '/barcode/stock/add',
-  substractStockByBarcode: environment.baseUrl + command + productBaseUrl + '/barcode/stock/subtract',
-  price: environment.baseUrl + command +  productBaseUrl + '/price',
+  url: environment.baseUrl + command + movieBaseUrl,
+  addStockByBarcode: environment.baseUrl + command + movieBaseUrl+  '/barcode/stock/add',
+  substractStockByBarcode: environment.baseUrl + command + movieBaseUrl + '/barcode/stock/subtract',
+  price: environment.baseUrl + command +  movieBaseUrl + '/price',
 }
 //product types url for update, create and
 export const queryProductTypesEndpoint = {

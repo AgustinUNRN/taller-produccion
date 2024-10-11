@@ -9,11 +9,13 @@ import {DatePipe, DOCUMENT} from "@angular/common";
 import {provideAnimationsAsync} from "@angular/platform-browser/animations/async";
 import {MAT_DATE_LOCALE} from "@angular/material/core";
 import {primeNgTraslation} from "./shared/utils/prime-ng-traslation";
+import {BrowserModule} from "@angular/platform-browser";
 
 export const appConfig: ApplicationConfig = {
   providers: [
     //provideEnvironmentNgxMask(),
-
+    BrowserModule,
+    BrowserAnimationsModule,
     importProvidersFrom(HttpClientModule,BrowserAnimationsModule),
     {provide: Window, useValue: window},
     {provide: PrimeNGConfig, useValue: primeNgTraslation()},
