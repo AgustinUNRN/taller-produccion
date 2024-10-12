@@ -23,7 +23,7 @@ import {OrderListModule} from "primeng/orderlist";
 })
 export class ListMoviesComponent implements OnInit {
   products: any;
-  layout: "list" | "grid" = "list";
+  layout: "list" | "grid" | any = "list";
 
   constructor(private movieService: MovieService) {
 
