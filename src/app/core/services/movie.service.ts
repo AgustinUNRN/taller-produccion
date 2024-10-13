@@ -3,12 +3,14 @@ import {Observable} from "rxjs";
 import {Injectable} from "@angular/core";
 import {queryMoviesEndpoint} from "../../shared/config/api";
 import {PageRequest} from "../../shared/utils/PageRequest";
+import {Movie} from "../models/movie";
 
 
 @Injectable({
   providedIn: 'root',
 })
 export class MovieService {
+  movies: Movie[] = [];
   constructor(private http: HttpClient) {
 
   }
@@ -31,14 +33,21 @@ export class MovieService {
   page(page: number, rows: number): Observable<any> {
     return this.http.get<any>(queryMoviesEndpoint.page, {
       params: {
-        page: page,
-        size: rows
+        numberOfPage: page,
+        rows: rows
       }
     });
   }
 
-  allByCommerce() {
-    return this.http.get<any>(queryMoviesEndpoint.all)
+  allByCommerce(id: string, rows: number, pageNumber: number) {
+    return this.http.get<any>(queryMoviesEndpoint.findByCommerce + id,
+      {
+        params: {
+          rows: rows,
+          page: pageNumber
+        }
+      }
+    );
   }
 
   allByCategory(id: string, rows: number, pageNumber: number) {

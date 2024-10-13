@@ -1,13 +1,14 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {ConfirmationService, MenuItem, MessageService} from "primeng/api";
-import {MatSidenav} from "@angular/material/sidenav";
+import {MatSidenav, MatSidenavContainer} from "@angular/material/sidenav";
 import {MenubarModule} from "primeng/menubar";
 import {NgClass, NgIf, NgOptimizedImage} from "@angular/common";
 import {Ripple} from "primeng/ripple";
 import {BadgeModule} from "primeng/badge";
 import {AvatarModule} from "primeng/avatar";
 import {InputTextModule} from "primeng/inputtext";
+import {SidenavFiltersComponent} from "../sidenav-filters/sidenav-filters.component";
 @Component({
   selector: 'app-rooting-browser-nav',
   templateUrl: './rooting-browser-nav.component.html',
@@ -21,7 +22,10 @@ import {InputTextModule} from "primeng/inputtext";
     NgClass,
     NgIf,
     AvatarModule,
-    InputTextModule
+    InputTextModule,
+    MatSidenavContainer,
+    MatSidenav,
+    SidenavFiltersComponent
   ],
   standalone: true
 })
@@ -40,14 +44,14 @@ export class RootingBrowserNavComponent implements OnInit {
 
   private generateRoutes(): MenuItem[] {
     return [
-      {id: 'sales',
+      /*{id: 'sales',
         routerLink: 'sales/list',
         label: 'Ventass',
         icon: 'pi pi-tag', separator: false,
       },
       {id: 'providers', routerLink: 'providers/list', label: 'Proveedores', icon: 'pi pi-box', separator: false},
       {id: 'endorsements', routerLink: 'endorsements/list', label: 'Fiados', icon: 'pi pi-dollar', separator: false},
-
+*/
     ];
   }
 

@@ -1,0 +1,8 @@
+::ng-deep .action-icon{
+  transition: color 0.1s linear,  transform 0.05s linear;
+}
+
+::ng-deep .action-icon:hover{
+  color: var(--primary-color) !important;
+  transform: scale(1.01);
+}
