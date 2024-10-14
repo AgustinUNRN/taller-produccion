@@ -5,7 +5,7 @@ import {ListMoviesComponent} from "./pages/movies/list-movies/list-movies.compon
 import {AuthKeycloakGuard} from "./core/init/auth-keycloak.guard";
 
 export const routes: Routes = [
-  {path: navigation.pages, canActivate: [AuthKeycloakGuard],
+  {path: navigation.pages, /*canActivate: [AuthKeycloakGuard]*/
     component: RootingBrowserNavComponent, children: [
       {path: navigation.home,  loadChildren: () => import('./pages/movies/list-movies/list-of-movies-routing.module').
         then(r => r.ProductListRoutingModule)},

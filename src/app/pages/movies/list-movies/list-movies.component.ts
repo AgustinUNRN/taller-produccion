@@ -8,9 +8,14 @@ import {OrderListModule} from "primeng/orderlist";
 import {PaginatorModule, PaginatorState} from "primeng/paginator";
 import {MatTooltip} from "@angular/material/tooltip";
 import {PageRequest} from "../../../shared/utils/PageRequest";
+import {AuthService} from "../../../core/services/auth.service";
+import {ToastModule} from "primeng/toast";
+import {MessageService} from "primeng/api";
+
 @Component({
   selector: 'app-list-movies',
   standalone: true,
+  providers: [MessageService],
   imports: [
     TagModule,
     NgClass,
@@ -20,6 +25,7 @@ import {PageRequest} from "../../../shared/utils/PageRequest";
     OrderListModule,
     PaginatorModule,
     MatTooltip,
+    ToastModule,
 
   ],
   templateUrl: './list-movies.component.html',
@@ -32,7 +38,9 @@ export class ListMoviesComponent implements OnInit {
   totalRecords: number = 120;
   page = 0;
 
-  constructor(protected movieService: MovieService) {
+  constructor(protected movieService: MovieService,
+              private messageService: MessageService,
+              private authService: AuthService) {
 
   }
 
@@ -40,10 +48,10 @@ export class ListMoviesComponent implements OnInit {
     this.movieService.page(this.page, this.rows).subscribe((response: PageRequest) => {
       console.log(response.page);
       this.movieService.movies = response.content;
-        this.movieService.movies.forEach(r=>{
+      this.movieService.movies.forEach(r => {
         //calculate a vote avg
-        r.votesAvg  = 5
-        });
+        r.votesAvg = 5
+      });
       this.totalRecords = response.page.totalElements;
     });
   }
@@ -53,5 +61,20 @@ export class ListMoviesComponent implements OnInit {
     this.page = <number>event.page;
     this.rows = event.rows;
     this.ngOnInit();
+  }
+
+  addToCart() {
+    if(this.authService.isLogged()){
+      this.messageService.add({severity:'success', summary: 'Mensaje informativo', detail: 'Película agregada al carrito'});
+    }else{
+      this.authService.login();
+    }
+  }
+  addToFavorites() {
+    if(this.authService.isLogged()){
+      this.messageService.add({severity:'success', summary: 'Mensaje informativo', detail: 'Película agregada a favoritos'});
+    }else{
+      this.authService.login();
+    }
   }
 }

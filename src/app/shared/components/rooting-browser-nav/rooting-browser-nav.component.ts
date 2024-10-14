@@ -9,6 +9,7 @@ import {BadgeModule} from "primeng/badge";
 import {AvatarModule} from "primeng/avatar";
 import {InputTextModule} from "primeng/inputtext";
 import {SidenavFiltersComponent} from "../sidenav-filters/sidenav-filters.component";
+import {MatTooltip} from "@angular/material/tooltip";
 @Component({
   selector: 'app-rooting-browser-nav',
   templateUrl: './rooting-browser-nav.component.html',
@@ -25,7 +26,8 @@ import {SidenavFiltersComponent} from "../sidenav-filters/sidenav-filters.compon
     InputTextModule,
     MatSidenavContainer,
     MatSidenav,
-    SidenavFiltersComponent
+    SidenavFiltersComponent,
+    MatTooltip
   ],
   standalone: true
 })
