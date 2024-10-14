@@ -7,3 +7,6 @@
 .radius-img {
   border-radius: 5px 5px 5px 5px;
 }
+::ng-deep .change-color:hover{
+  color: red !important;
+}

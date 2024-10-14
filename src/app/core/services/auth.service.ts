@@ -16,4 +16,8 @@ export class AuthService {
   login() {
     this.keycloak.login().then();
   }
+
+  register() {
+    this.keycloak.register().then();
+  }
 }

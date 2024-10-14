@@ -13,6 +13,7 @@ import {MatTooltip} from "@angular/material/tooltip";
 import {ToolbarModule} from "primeng/toolbar";
 import {Button} from "primeng/button";
 import {SplitButtonModule} from "primeng/splitbutton";
+import {AuthService} from "../../../core/services/auth.service";
 @Component({
   selector: 'app-rooting-browser-nav',
   templateUrl: './rooting-browser-nav.component.html',
@@ -40,7 +41,8 @@ import {SplitButtonModule} from "primeng/splitbutton";
 
 export class RootingBrowserNavComponent implements OnInit {
   public routes: MenuItem[] = [];
-  constructor(private router: Router) {
+  constructor(private router: Router,
+              protected authService: AuthService) {
   }
   ngOnInit(): void {
     this.routes = this.generateRoutes();
@@ -63,4 +65,11 @@ export class RootingBrowserNavComponent implements OnInit {
     ];
   }
 
+  login() {
+    this.authService.login();
+  }
+
+  register() {
+    this.authService.register();
+  }
 }
