@@ -5,13 +5,15 @@ import { routes } from './app.routes';
 import {HttpClient, HttpClientModule, provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
 import {BrowserAnimationsModule, provideAnimations} from "@angular/platform-browser/animations";
 import {PrimeNGConfig} from "primeng/api";
-import {DatePipe, DOCUMENT} from "@angular/common";
+import {DatePipe, DOCUMENT, registerLocaleData} from "@angular/common";
 import {provideAnimationsAsync} from "@angular/platform-browser/animations/async";
 import {MAT_DATE_LOCALE} from "@angular/material/core";
 import {primeNgTraslation} from "./shared/utils/prime-ng-traslation";
 import {BrowserModule} from "@angular/platform-browser";
 import {KeycloakBearerInterceptorProvider, KeycloakInitializerProvider} from "./core/init/app-inits";
 import {KeycloakService} from "keycloak-angular";
+import localeEs from '@angular/common/locales/es-AR';
+registerLocaleData(localeEs);
 
 export const appConfig: ApplicationConfig = {
   providers: [

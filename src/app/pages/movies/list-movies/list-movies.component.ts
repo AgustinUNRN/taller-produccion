@@ -50,6 +50,8 @@ export class ListMoviesComponent implements OnInit {
 
 
   onPageChange(event: PaginatorState) {
-
+    this.page = <number>event.page;
+    this.rows = event.rows;
+    this.ngOnInit();
   }
 }
