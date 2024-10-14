@@ -1,30 +1,24 @@
-<p-menubar [model]="this.routes">
-  <ng-template pTemplate="start">
-    <i class="pi pi-chip-remove-icon"></i>
-    <app-sidenav-filters></app-sidenav-filters>
-  </ng-template>
-
-
-  <ng-template pTemplate="item" let-item let-root="root">
-
-    <a pRipple class="flex align-items-center p-menuitem-link">
-      <span [class]="item.icon"></span>
-      <span class="ml-2">{{ item.label }}</span>
-      <p-badge *ngIf="item.badge" [ngClass]="{ 'ml-auto': !root, 'ml-2': root }" [value]="item.badge"/>
-      <span *ngIf="item.shortcut"
-            class="ml-auto border-1 surface-border border-round surface-100 text-xs p-1">{{ item.shortcut }}</span>
-      <i *ngIf="item.items" [ngClass]="['pi', root ? 'pi-angle-down ml-2' : 'pi-angle-right ml-auto']"></i>
-    </a>
-  </ng-template>
-  <ng-template pTemplate="end">
-    <div class="flex align-items-center gap-2">
-      <input type="text" pInputText placeholder="Buscar" class="w-8rem sm:w-auto"/>
-      <span class="pi pi-search"></span>
-      <i class="pi pi-cart-arrow-down mr-4 p-text-secondary" pBadge style="font-size: 2rem" value="2" matTooltip="Ver el carrito"></i>
-
+<div class="card">
+  <p-toolbar>
+    <div class="p-toolbar-group-start">
+      <i class="pi pi-chip-remove-icon"></i>
+      <app-sidenav-filters></app-sidenav-filters>
     </div>
-  </ng-template>
-</p-menubar>
+    <div class="p-toolbar-group-center">
+    <span class="p-input-icon-left">
+      <input type="text" pInputText placeholder="Buscar" class="w-8rem sm:w-auto " style="margin-right: 4px"/>
+      <span class="pi pi-search cursor-pointer"></span>
+
+    </span>
+    </div>
+    <div class="p-toolbar-group-end">
+      <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 2rem" value="2"
+         matTooltip="Ver el carrito"></i>
+    </div>
+  </p-toolbar>
+</div>
+
+
 <div>
   <router-outlet></router-outlet>
 

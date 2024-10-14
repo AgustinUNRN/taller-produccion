@@ -10,6 +10,9 @@ import {AvatarModule} from "primeng/avatar";
 import {InputTextModule} from "primeng/inputtext";
 import {SidenavFiltersComponent} from "../sidenav-filters/sidenav-filters.component";
 import {MatTooltip} from "@angular/material/tooltip";
+import {ToolbarModule} from "primeng/toolbar";
+import {Button} from "primeng/button";
+import {SplitButtonModule} from "primeng/splitbutton";
 @Component({
   selector: 'app-rooting-browser-nav',
   templateUrl: './rooting-browser-nav.component.html',
@@ -27,7 +30,10 @@ import {MatTooltip} from "@angular/material/tooltip";
     MatSidenavContainer,
     MatSidenav,
     SidenavFiltersComponent,
-    MatTooltip
+    MatTooltip,
+    ToolbarModule,
+    Button,
+    SplitButtonModule
   ],
   standalone: true
 })
