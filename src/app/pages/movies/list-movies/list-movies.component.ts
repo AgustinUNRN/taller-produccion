@@ -7,9 +7,7 @@ import {MovieService} from "../../../core/services/movie.service";
 import {OrderListModule} from "primeng/orderlist";
 import {PaginatorModule, PaginatorState} from "primeng/paginator";
 import {MatTooltip} from "@angular/material/tooltip";
-import {Movie} from "../../../core/models/movie";
 import {PageRequest} from "../../../shared/utils/PageRequest";
-
 @Component({
   selector: 'app-list-movies',
   standalone: true,
@@ -40,7 +38,7 @@ export class ListMoviesComponent implements OnInit {
 
   ngOnInit(): void {
     this.movieService.page(this.page, this.rows).subscribe((response: PageRequest) => {
-      console.log(response.content);
+      console.log(response.page);
       this.movieService.movies = response.content;
         this.movieService.movies.forEach(r=>{
         //calculate a vote avg

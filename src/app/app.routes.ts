@@ -2,9 +2,10 @@ import { Routes } from '@angular/router';
 import {RootingBrowserNavComponent} from "./shared/components/rooting-browser-nav/rooting-browser-nav.component";
 import {navigation} from "./shared/utils/navigate-util";
 import {ListMoviesComponent} from "./pages/movies/list-movies/list-movies.component";
+import {AuthKeycloakGuard} from "./core/init/auth-keycloak.guard";
 
 export const routes: Routes = [
-  {path: navigation.pages,
+  {path: navigation.pages, canActivate: [AuthKeycloakGuard],
     component: RootingBrowserNavComponent, children: [
       {path: navigation.home,  loadChildren: () => import('./pages/movies/list-movies/list-of-movies-routing.module').
         then(r => r.ProductListRoutingModule)},

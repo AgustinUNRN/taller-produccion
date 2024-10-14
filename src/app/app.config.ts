@@ -10,23 +10,25 @@ import {provideAnimationsAsync} from "@angular/platform-browser/animations/async
 import {MAT_DATE_LOCALE} from "@angular/material/core";
 import {primeNgTraslation} from "./shared/utils/prime-ng-traslation";
 import {BrowserModule} from "@angular/platform-browser";
+import {KeycloakBearerInterceptorProvider, KeycloakInitializerProvider} from "./core/init/app-inits";
+import {KeycloakService} from "keycloak-angular";
 
 export const appConfig: ApplicationConfig = {
   providers: [
     //provideEnvironmentNgxMask(),
     BrowserModule,
     BrowserAnimationsModule,
-    importProvidersFrom(HttpClientModule,BrowserAnimationsModule),
+    importProvidersFrom(BrowserAnimationsModule),
     {provide: Window, useValue: window},
     {provide: PrimeNGConfig, useValue: primeNgTraslation()},
     {provide: MAT_DATE_LOCALE, useValue: 'es-ES'},
-    //KeycloakService,
+    KeycloakService,
     DatePipe,
     provideRouter(routes, withPreloading(PreloadAllModules),withHashLocation()),
     provideHttpClient(withInterceptorsFromDi()),
     provideAnimations(),
-    //KeycloakInitializerProvider,
-    //KeycloakBearerInterceptorProvider,
+    KeycloakInitializerProvider,
+    KeycloakBearerInterceptorProvider,
     { provide: Document, useExisting: DOCUMENT },
     /*TranslateModule.forRoot({
       defaultLanguage: 'ar',
