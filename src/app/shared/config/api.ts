@@ -120,7 +120,7 @@ export const commandInventoriesEndpoint = {
 // Genre endpoints
 export const queryGenreEndpoint = {
   findByName: environment.baseUrl + query + genreBaseUrl + '/find-by-name',
-  findAll: environment.baseUrl + query + genreBaseUrl + '/find-all',
+  findAll: environment.baseUrl + query + genreBaseUrl,
 };
 
 
