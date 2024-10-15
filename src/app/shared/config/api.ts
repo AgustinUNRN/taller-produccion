@@ -4,6 +4,7 @@ import {environment} from "../../environments/environment";
 const query = 'query-';
 const command = 'command-';
 const movieBaseUrl = 'movies';
+const genreBaseUrl = 'genres';
 const productTypeBaseUrl = 'product-types';
 const unitOfMeasurementBaseUrl = 'unit-of-measurements';
 const inventoryBaseUrl = 'inventories';
@@ -115,6 +116,12 @@ export const commandInventoriesEndpoint = {
   addStock: environment.baseUrl + command + inventoryBaseUrl + '/stock/add',
   substractStock: environment.baseUrl + command + inventoryBaseUrl + '/stock/substract'
 }
+
+// Genre endpoints
+export const queryGenreEndpoint = {
+  findByName: environment.baseUrl + query + genreBaseUrl + '/find-by-name',
+  findAll: environment.baseUrl + query + genreBaseUrl + '/find-all',
+};
 
 
 export const queryBrandsEndpoint = {
