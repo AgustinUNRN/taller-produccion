@@ -1,32 +1,41 @@
-<div class="card">
-  <p-toolbar>
-    <div class="p-toolbar-group-start">
-      <i class="pi pi-chip-remove-icon"></i>
-      <app-sidenav-filters></app-sidenav-filters>
-    </div>
-    <div class="p-toolbar-group-center">
+@if (!this.authService.isRoleAdmin()){
+  <div class="card">
+    <p-toolbar>
+      <div class="p-toolbar-group-start">
+        <i class="pi pi-chip-remove-icon"></i>
+        <app-sidenav-filters></app-sidenav-filters>
+      </div>
+      <div class="p-toolbar-group-center">
     <span class="p-input-icon-left">
       <input type="text" pInputText placeholder="Buscar" class="w-8rem sm:w-auto " style="margin-right: 4px"/>
     </span>
-    </div>
-    <div class="p-toolbar-group-end">
-      <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 1rem" value="2"
-         matTooltip="Ver el carrito"></i>
-      @if (!this.authService.isLogged()) {
-        <p-button label="Iniciar Sesión" [outlined]="true" class="action-icon change-color" (click)="login()"/>
-        <p-button label="Registrarse" [outlined]="true" class="action-icon change-color" (click)="register()"/>
+      </div>
+      <div class="p-toolbar-group-end">
+        <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 1rem" value="2"
+           matTooltip="Ver el carrito"></i>
+        @if (!this.authService.isLogged()) {
+          <p-button label="Iniciar Sesión" [outlined]="true" class="action-icon change-color" (click)="login()"/>
+          <p-button label="Registrarse" [outlined]="true" class="action-icon change-color" (click)="register()"/>
 
-      }@else{
-        <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" />
-      }
+        }@else{
+          <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()"/>
+        }
 
-    </div>
-  </p-toolbar>
-</div>
+      </div>
+    </p-toolbar>
+  </div>
+
+  <div>
+    <router-outlet></router-outlet>
+  </div>
 
 
-<div>
-  <router-outlet></router-outlet>
+}
+@else{
+  <p-menubar [model]="routes" />
+  <app-list-movies-admin></app-list-movies-admin>
+}
 
-</div>
+
+
 

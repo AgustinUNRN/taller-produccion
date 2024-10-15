@@ -14,6 +14,8 @@ import {ToolbarModule} from "primeng/toolbar";
 import {Button} from "primeng/button";
 import {SplitButtonModule} from "primeng/splitbutton";
 import {AuthService} from "../../../core/services/auth.service";
+import {ListMoviesAdminComponent} from "../../../pages/movies/list-movies-admin/list-movies-admin.component";
+
 @Component({
   selector: 'app-rooting-browser-nav',
   templateUrl: './rooting-browser-nav.component.html',
@@ -34,34 +36,42 @@ import {AuthService} from "../../../core/services/auth.service";
     MatTooltip,
     ToolbarModule,
     Button,
-    SplitButtonModule
+    SplitButtonModule,
+    ListMoviesAdminComponent
   ],
   standalone: true
 })
 
 export class RootingBrowserNavComponent implements OnInit {
   public routes: MenuItem[] = [];
+
   constructor(private router: Router,
               protected authService: AuthService) {
   }
+
   ngOnInit(): void {
     this.routes = this.generateRoutes();
     this.addIndexToRoutes();
+
   }
+
   private addIndexToRoutes() {
-    this.routes.forEach((r, i)=>{r.tabindex = i.toString()});
+    this.routes.forEach((r, i) => {
+      r.tabindex = i.toString()
+    });
   }
 
   private generateRoutes(): MenuItem[] {
     return [
-      /*{id: 'sales',
-        routerLink: 'sales/list',
-        label: 'Ventass',
+      {
+        id: 'movies',
+        routerLink: 'movies/list',
+        label: 'Peliculas',
         icon: 'pi pi-tag', separator: false,
       },
-      {id: 'providers', routerLink: 'providers/list', label: 'Proveedores', icon: 'pi pi-box', separator: false},
-      {id: 'endorsements', routerLink: 'endorsements/list', label: 'Fiados', icon: 'pi pi-dollar', separator: false},
-*/
+      {id: 'genders', routerLink: 'genders/list', label: 'Generos', icon: 'pi pi-box', separator: false},
+      {id: 'offer', routerLink: 'offers/list', label: 'Ofertas', icon: 'pi pi-dollar', separator: false},
+
     ];
   }
 
@@ -71,5 +81,9 @@ export class RootingBrowserNavComponent implements OnInit {
 
   register() {
     this.authService.register();
+  }
+
+  logOut() {
+    this.authService.logout();
   }
 }

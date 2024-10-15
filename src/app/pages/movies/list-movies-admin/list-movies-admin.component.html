@@ -1,0 +1,42 @@
+<div style="margin: 10px; border-radius: 5px  ">
+  <div>
+    <p-button (click)="goToRegister()">Registrar Nueva pelicula</p-button>
+  </div>
+
+  <p-table
+    [value]="movieService.movies"
+    [loading]="loading"
+    [rows]="10"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:25%">Name</th>
+        <th style="width:25%">Fecha de subida</th>
+        <th style="width:25%">Precio</th>
+        <th style="width:25%">Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-movie>
+      <tr>
+        <td>{{ movie.title }}</td>
+        <td>{{ movie.releaseDate | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ movie.price }}</td>
+        <td>
+          <i class="pi pi-align-center action-icon cursor-pointer pr-3" matTooltip="Ver detalle"></i>
+          <i class="pi pi-file-edit action-icon cursor-pointer pr-3" matTooltip="Editar"></i>
+          <i class="pi pi-trash action-icon cursor-pointer" matTooltip="Eliminar"></i>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+  <p-paginator
+    (onPageChange)="onPageChange($event)"
+    [first]="page"
+    [rows]="size"
+    [totalRecords]="totalRecords"
+    [rowsPerPageOptions]="[10, 20, 30]"/>
+
+</div>

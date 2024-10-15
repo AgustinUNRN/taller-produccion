@@ -21,7 +21,9 @@ export const navigation = {
     search: "savvy-search",
     report: "report",
     pays:"pays",
-  endorsements: "endorsements"
+  endorsements: "endorsements",
+  movies: "movies",
+  moviesAdmin: "movies-admin"
 
 
 }
