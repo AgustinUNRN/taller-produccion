@@ -5,11 +5,12 @@ import {Ripple} from "primeng/ripple";
 import {StyleClassModule} from "primeng/styleclass";
 import {Sidebar, SidebarModule} from "primeng/sidebar";
 import {GenreService} from "../../../core/services/genre.service";
+import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-sidenav-filters',
   standalone: true,
-  imports: [AvatarModule, Button, Ripple, StyleClassModule, SidebarModule],
+  imports: [AvatarModule, Button, Ripple, StyleClassModule, SidebarModule, NgFor],
   templateUrl: './sidenav-filters.component.html',
   styleUrl: './sidenav-filters.component.css',
 })
