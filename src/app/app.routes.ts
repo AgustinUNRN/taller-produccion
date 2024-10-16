@@ -5,6 +5,8 @@ import {ListMoviesComponent} from "./pages/movies/list-movies/list-movies.compon
 import {AuthKeycloakGuard} from "./core/init/auth-keycloak.guard";
 import {CreateMovieComponent} from "./pages/movies/create-movie/create-movie.component";
 import {ListMoviesAdminComponent} from "./pages/movies/list-movies-admin/list-movies-admin.component";
+import { MovieDetailComponent } from './shared/components/movie-detail/movie-detail.component';
+
 
 export const routes: Routes = [
   {
@@ -25,6 +27,7 @@ export const routes: Routes = [
 
     ]
   },
+  {path: 'movie-detail/:id', component: MovieDetailComponent }, // Ruta para el detalle de la película
   {path: '', redirectTo: navigation.pages + "/" + navigation.home, pathMatch: 'full'},
   {path: '**', redirectTo: navigation.home, pathMatch: 'full'},
 
