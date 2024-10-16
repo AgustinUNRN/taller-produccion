@@ -11,6 +11,7 @@ import {PageRequest} from "../../../shared/utils/PageRequest";
 import {AuthService} from "../../../core/services/auth.service";
 import {ToastModule} from "primeng/toast";
 import {MessageService} from "primeng/api";
+import { Router } from '@angular/router';  
 
 @Component({
   selector: 'app-list-movies',
@@ -26,36 +27,42 @@ import {MessageService} from "primeng/api";
     PaginatorModule,
     MatTooltip,
     ToastModule,
-
   ],
   templateUrl: './list-movies.component.html',
-  styleUrl: './list-movies.component.css'
+  styleUrl: './list-movies.component.css',
 })
 export class ListMoviesComponent implements OnInit {
-  layout: "list" | "grid" = "list";
+  layout: 'list' | 'grid' = 'list';
   first: number = 1;
   rows: any = 20;
   totalRecords: number = 120;
   page = 0;
 
-  constructor(protected movieService: MovieService,
-              private messageService: MessageService,
-              private authService: AuthService) {
-
-  }
+  constructor(
+    protected movieService: MovieService,
+    private messageService: MessageService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    this.movieService.page(this.page, this.rows).subscribe((response: PageRequest) => {
-      console.log(response.page);
-      this.movieService.movies = response.content;
-      this.movieService.movies.forEach(r => {
-        //calculate a vote avg
-        r.votesAvg = 5
+    this.movieService
+      .page(this.page, this.rows)
+      .subscribe((response: PageRequest) => {
+        console.log(response.page);
+        this.movieService.movies = response.content;
+        this.movieService.movies.forEach((r) => {
+          //calculate a vote avg
+          r.voteAvg = 5;
+        });
+        this.totalRecords = response.page.totalElements;
       });
-      this.totalRecords = response.page.totalElements;
-    });
   }
 
+  onMovieDetailClick(movieId: string): void {
+    console.log('movieId', movieId);
+    this.router.navigate(['/pages/movie-detail',movieId]).then();
+  }
 
   onPageChange(event: PaginatorState) {
     this.page = <number>event.page;
@@ -64,16 +71,24 @@ export class ListMoviesComponent implements OnInit {
   }
 
   addToCart() {
-    if(this.authService.isLogged()){
-      this.messageService.add({severity:'success', summary: 'Mensaje informativo', detail: 'Película agregada al carrito'});
-    }else{
+    if (this.authService.isLogged()) {
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Mensaje informativo',
+        detail: 'Película agregada al carrito',
+      });
+    } else {
       this.authService.login();
     }
   }
   addToFavorites() {
-    if(this.authService.isLogged()){
-      this.messageService.add({severity:'success', summary: 'Mensaje informativo', detail: 'Película agregada a favoritos'});
-    }else{
+    if (this.authService.isLogged()) {
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Mensaje informativo',
+        detail: 'Película agregada a favoritos',
+      });
+    } else {
       this.authService.login();
     }
   }
