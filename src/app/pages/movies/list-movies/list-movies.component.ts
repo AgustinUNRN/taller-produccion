@@ -11,7 +11,7 @@ import {PageRequest} from "../../../shared/utils/PageRequest";
 import {AuthService} from "../../../core/services/auth.service";
 import {ToastModule} from "primeng/toast";
 import {MessageService} from "primeng/api";
-import { Router } from '@angular/router';  
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-list-movies',
@@ -49,7 +49,7 @@ export class ListMoviesComponent implements OnInit {
     this.movieService
       .page(this.page, this.rows)
       .subscribe((response: PageRequest) => {
-        console.log(response.page);
+        console.log(response.content);
         this.movieService.movies = response.content;
         this.movieService.movies.forEach((r) => {
           //calculate a vote avg
@@ -81,12 +81,13 @@ export class ListMoviesComponent implements OnInit {
       this.authService.login();
     }
   }
+
   addToFavorites() {
     if (this.authService.isLogged()) {
       this.messageService.add({
         severity: 'success',
         summary: 'Mensaje informativo',
-        detail: 'Película agregada a favoritos',
+        detail: 'Película agregada a favoritos'
       });
     } else {
       this.authService.login();

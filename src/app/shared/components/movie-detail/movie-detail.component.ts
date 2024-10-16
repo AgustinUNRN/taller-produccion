@@ -7,6 +7,7 @@ import { Genre } from '../../../core/models/genre';
 import { Director } from '../../../core/models/director';
 import { Actor } from '../../../core/models/actor';
 import { MovieFormat } from '../../../core/models/movie-format';
+import {Movie} from "../../../core/models/movie";
 
 @Component({
   selector: 'app-movie-detail',
@@ -16,7 +17,7 @@ import { MovieFormat } from '../../../core/models/movie-format';
   styleUrl: './movie-detail.component.css',
 })
 export class MovieDetailComponent implements OnInit {
-  movie: any;
+  movie!: Movie;
 
   constructor(
     private route: ActivatedRoute,
@@ -30,6 +31,7 @@ export class MovieDetailComponent implements OnInit {
     if (id) {
       // Usar el ID en la llamada al servicio
       this.movieService.get(id).subscribe((movie) => {
+        console.log(this.movie);
         this.movie = movie;
       });
     }
