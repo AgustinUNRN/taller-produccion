@@ -103,4 +103,8 @@ export class RootingBrowserNavComponent implements OnInit {
       this.movieService.movies = res;
     })
   }
+
+  goBack(): void {
+    this.router.navigate(['/pages/home']).then();
+  }
 }

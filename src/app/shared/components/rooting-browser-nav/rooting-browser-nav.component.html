@@ -1,13 +1,21 @@
-@if (!this.authService.isRoleAdmin()){
+@if (!this.authService.isRoleAdmin()) {
   <div class="card">
     <p-toolbar>
       <div class="p-toolbar-group-start">
-        <i class="pi pi-chip-remove-icon"></i>
-        <app-sidenav-filters></app-sidenav-filters>
+        @if (this.authService.sidenavFiltersVisible) {
+          <i class="pi pi-chip-remove-icon"></i>
+          <app-sidenav-filters></app-sidenav-filters>
+        }@else{
+          <p-button matTooltip="Volver al catalogo" icon="pi pi-home" [raised]="true" (click)="goBack()"></p-button>
+
+        }
+
+
       </div>
       <div class="p-toolbar-group-center">
     <span class="p-input-icon-left">
-      <input type="text" pInputText placeholder="Buscar" [(ngModel)]="title" class="w-8rem sm:w-auto " style="margin-right: 4px" (keyup.enter)="findByTitle()"/>
+      <input type="text" pInputText placeholder="Buscar" [(ngModel)]="title" class="w-8rem sm:w-auto "
+             style="margin-right: 4px" (keyup.enter)="findByTitle()"/>
     </span>
       </div>
       <div class="p-toolbar-group-end">
@@ -17,7 +25,7 @@
           <p-button label="Iniciar Sesión" [outlined]="true" class="action-icon change-color" (click)="login()"/>
           <p-button label="Registrarse" [outlined]="true" class="action-icon change-color" (click)="register()"/>
 
-        }@else{
+        } @else {
           <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()"/>
         }
 
@@ -30,9 +38,8 @@
   </div>
 
 
-}
-@else{
-  <p-menubar [model]="routes" />
+} @else {
+  <p-menubar [model]="routes"/>
   <app-list-movies-admin></app-list-movies-admin>
 }
 

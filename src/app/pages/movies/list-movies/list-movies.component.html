@@ -30,9 +30,9 @@
             <div class="flex flex-column md:align-items-end gap-5">
               <span class="text-xl font-semibold text-900">{{ '$' + movie.price }}</span>
               <div class="flex flex-row-reverse md:flex-row gap-2">
-                <p-button icon="pi pi-heart" matTooltip="Agregar a favoritos" [outlined]="true"  (click)="addToFavorites()"/>
+                <p-button icon="pi pi-heart" matTooltip="Agregar a favoritos" [outlined]="true" (click)="addToFavorites($event)"/>
                 <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial white-space-nowrap"
-                          label="Agregar al carrito" (click)="addToCart()"/>
+                          label="Agregar al carrito" (click)="addToCart($event)"/>
               </div>
             </div>
           </div>
@@ -68,8 +68,8 @@
               <span class="text-2xl font-semibold">{{ '$' + movie.price }}</span>
               <div class="flex gap-2">
                 <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial white-space-nowrap"
-                          label="Agregar al carrito" (click)="addToCart()"/>
-                <p-button icon="pi pi-heart" [outlined]="true" (click)="addToFavorites()"/>
+                          label="Agregar al carrito" (click)="addToCart($event)"/>
+                <p-button icon="pi pi-heart" [outlined]="true" (click)="addToFavorites($event)"/>
               </div>
             </div>
           </div>

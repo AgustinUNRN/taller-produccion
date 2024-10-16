@@ -8,6 +8,7 @@ import { Director } from '../../../core/models/director';
 import { Actor } from '../../../core/models/actor';
 import { MovieFormat } from '../../../core/models/movie-format';
 import {Movie} from "../../../core/models/movie";
+import {AuthService} from "../../../core/services/auth.service";
 
 @Component({
   selector: 'app-movie-detail',
@@ -22,6 +23,7 @@ export class MovieDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private authService: AuthService,
     private movieService: MovieService
   ) {}
 
@@ -31,13 +33,11 @@ export class MovieDetailComponent implements OnInit {
     if (id) {
       // Usar el ID en la llamada al servicio
       this.movieService.get(id).subscribe((movie) => {
-        console.log(this.movie);
+        console.log(movie);
         this.movie = movie;
+        this.authService.sidenavFiltersVisible = false;
       });
     }
   }
 
-  goBack(): void {
-    this.router.navigate(['/pages/home']);
-  }
 }

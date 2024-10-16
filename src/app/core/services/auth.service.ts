@@ -6,6 +6,7 @@ import {KeycloakTokenParsed} from "keycloak-js";
   providedIn: 'root'
 })
 export class AuthService {
+  sidenavFiltersVisible: boolean = true;
   constructor(private keycloak: KeycloakService) {
   }
 

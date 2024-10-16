@@ -51,6 +51,7 @@ export class ListMoviesComponent implements OnInit {
       .subscribe((response: PageRequest) => {
         console.log(response.content);
         this.movieService.movies = response.content;
+        this.authService.sidenavFiltersVisible = true;
         this.movieService.movies.forEach((r) => {
           //calculate a vote avg
           r.voteAvg = 5;
@@ -70,7 +71,8 @@ export class ListMoviesComponent implements OnInit {
     this.ngOnInit();
   }
 
-  addToCart() {
+  addToCart($event: MouseEvent) {
+    $event.stopPropagation();
     if (this.authService.isLogged()) {
       this.messageService.add({
         severity: 'success',
@@ -82,7 +84,8 @@ export class ListMoviesComponent implements OnInit {
     }
   }
 
-  addToFavorites() {
+  addToFavorites($event: MouseEvent) {
+    $event.stopPropagation();
     if (this.authService.isLogged()) {
       this.messageService.add({
         severity: 'success',
