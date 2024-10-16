@@ -23,11 +23,10 @@ export const routes: Routes = [
           {path: navigation.list, component: ListMoviesAdminComponent},
         ]
       },
-      {path: 'home', component: ListMoviesComponent}
-
+      {path: 'home', component: ListMoviesComponent},
+      {path: 'movie-detail/:id', component: MovieDetailComponent } // Ruta para el detalle de la película
     ]
   },
-  {path: 'movie-detail/:id', component: MovieDetailComponent }, // Ruta para el detalle de la película
   {path: '', redirectTo: navigation.pages + "/" + navigation.home, pathMatch: 'full'},
   {path: '**', redirectTo: navigation.home, pathMatch: 'full'},
 

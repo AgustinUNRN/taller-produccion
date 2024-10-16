@@ -1,11 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MovieService } from '../../../core/services/movie.service';
+import { ButtonModule } from 'primeng/button';
+import { MovieCondition } from '../../../core/models/movie-condition';
+import { Genre } from '../../../core/models/genre';
+import { Director } from '../../../core/models/director';
+import { Actor } from '../../../core/models/actor';
+import { MovieFormat } from '../../../core/models/movie-format';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [],
+  imports: [ButtonModule],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.css',
 })
@@ -14,6 +20,7 @@ export class MovieDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private movieService: MovieService
   ) {}
 
@@ -26,5 +33,9 @@ export class MovieDetailComponent implements OnInit {
         this.movie = movie;
       });
     }
+  }
+
+  goBack(): void {
+    this.router.navigate(['/pages/home']);
   }
 }

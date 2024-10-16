@@ -1,8 +1,11 @@
+
 <div class="movie-detail">
     <h1>{{ movie.title }}</h1>
-    <p><strong>Release Date:</strong> {{ movie.releaseDate }}</p>
-    <p><strong>Genero</strong> {{ movie.genre.name }}</p>
-    <p><strong>Director:</strong> {{ movie.director.name }}</p>
-    <p><strong>Casting:</strong> {{ movie.cast.join(', ').name }}</p>
-    <p><strong>Synopsis:</strong> {{ movie.synopsis }}</p>
+    <img [src]="movie.imageUrl" alt="{{ movie.title }}" class="movie-image">
+    <p><strong>Dia de lanzamiento:</strong> {{ movie.releaseDate }}</p>
+    <p><strong>Precio: $</strong> {{ movie.price }}</p>
+    <p><strong>Condicion:</strong> {{ movie.movieCondition }}</p>
+    <p><strong>Formato:</strong> {{ movie.format }}</p>
+    <p><strong>Votos:</strong> {{ movie.votesAvg }}</p>
+    <p-button label="Volver al Catalogo" [raised]="true" (click)="goBack()"></p-button>
 </div>

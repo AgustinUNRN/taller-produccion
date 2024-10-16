@@ -61,7 +61,7 @@ export class ListMoviesComponent implements OnInit {
 
   onMovieDetailClick(movieId: string): void {
     console.log('movieId', movieId);
-    this.router.navigate(['/movie-detail',movieId]).then();
+    this.router.navigate(['/pages/movie-detail',movieId]).then();
   }
 
   onPageChange(event: PaginatorState) {
