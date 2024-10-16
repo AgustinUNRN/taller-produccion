@@ -15,16 +15,6 @@ export class MovieService {
 
   }
 
-  findByName(description: string, rows: number, pageNumber: number): Observable<PageRequest> {
-    return this.http.get<PageRequest>(queryMoviesEndpoint.findByDescription + description, {
-      params: {
-        rows: rows,
-        page: pageNumber
-      }
-    });
-  }
-
-
   get(id: string): Observable<any> {
     return this.http.get(queryMoviesEndpoint.findById + id);
   }
@@ -39,37 +29,11 @@ export class MovieService {
     });
   }
 
-  allByCommerce(id: string, rows: number, pageNumber: number) {
-    return this.http.get<any>(queryMoviesEndpoint.findByCommerce + id,
-      {
-        params: {
-          rows: rows,
-          page: pageNumber
-        }
-      }
-    );
-  }
 
-  allByCategory(id: string, rows: number, pageNumber: number) {
-    return this.http.get<any>(queryMoviesEndpoint.findByCategory + id,
+
+  allByTitle(title: string) {
+    return this.http.get<any>(queryMoviesEndpoint.findByTitle + title,
       {
-        params: {
-          rows: rows,
-          page: pageNumber
-        }
       });
   }
-
-  allByBrand(name: string, rows: number, pageNumber: number) {
-    return this.http.get<any>(queryMoviesEndpoint.findByCategory + name,
-      {
-        params: {
-          rows: rows,
-          page: pageNumber
-        }
-      });
-
-  }
-
-
 }

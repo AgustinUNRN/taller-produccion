@@ -15,6 +15,8 @@ import {Button} from "primeng/button";
 import {SplitButtonModule} from "primeng/splitbutton";
 import {AuthService} from "../../../core/services/auth.service";
 import {ListMoviesAdminComponent} from "../../../pages/movies/list-movies-admin/list-movies-admin.component";
+import {MovieService} from "../../../core/services/movie.service";
+import {FormsModule} from "@angular/forms";
 
 @Component({
   selector: 'app-rooting-browser-nav',
@@ -37,15 +39,18 @@ import {ListMoviesAdminComponent} from "../../../pages/movies/list-movies-admin/
     ToolbarModule,
     Button,
     SplitButtonModule,
-    ListMoviesAdminComponent
+    ListMoviesAdminComponent,
+    FormsModule
   ],
   standalone: true
 })
 
 export class RootingBrowserNavComponent implements OnInit {
   public routes: MenuItem[] = [];
+  title!: string;
 
   constructor(private router: Router,
+              private movieService: MovieService,
               protected authService: AuthService) {
   }
 
@@ -85,5 +90,17 @@ export class RootingBrowserNavComponent implements OnInit {
 
   logOut() {
     this.authService.logout();
+  }
+
+  findByTitle() {
+    if(!this.title){
+      this.movieService.page(0, 20).subscribe(res=>{
+        this.movieService.movies = res.content;
+      });
+      return;
+    }
+    this.movieService.allByTitle(this.title).subscribe(res=>{
+      this.movieService.movies = res;
+    })
   }
 }

@@ -7,7 +7,7 @@
       </div>
       <div class="p-toolbar-group-center">
     <span class="p-input-icon-left">
-      <input type="text" pInputText placeholder="Buscar" class="w-8rem sm:w-auto " style="margin-right: 4px"/>
+      <input type="text" pInputText placeholder="Buscar" [(ngModel)]="title" class="w-8rem sm:w-auto " style="margin-right: 4px" (keyup.enter)="findByTitle()"/>
     </span>
       </div>
       <div class="p-toolbar-group-end">
