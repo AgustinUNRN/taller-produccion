@@ -53,7 +53,7 @@ export class ListMoviesComponent implements OnInit {
         this.movieService.movies = response.content;
         this.movieService.movies.forEach((r) => {
           //calculate a vote avg
-          r.votesAvg = 5;
+          r.voteAvg = 5;
         });
         this.totalRecords = response.page.totalElements;
       });

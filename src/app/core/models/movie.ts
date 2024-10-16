@@ -18,6 +18,6 @@ export class Movie {
   movieCondition!: MovieCondition;
   format!: MovieFormat;
   votes: Vote[] = [];
-  votesAvg!: number;
+  voteAvg!: number;
 
 }
