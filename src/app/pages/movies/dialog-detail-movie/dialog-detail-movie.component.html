@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Hi {{ data.name }}</h2>
+<mat-dialog-content>
+  <mat-label>Titulo: {{ this.movie.title }}</mat-label>
+  <br/>
+  <mat-label>Director: {{ this.movie.director }}</mat-label>
+  <br/>
+  <mat-label>Precio: {{ this.movie.price }}</mat-label>
+  <br/>
+  <mat-label>Genero: {{ this.movie.genre.name }}</mat-label>
+  <br/>
+  <mat-label>Condicion: {{ this.movie.movieCondition }}</mat-label>
+  <br/>
+  <mat-label>Votos: {{ this.movie.votes === undefined? 'sin votos' : this.movie.votes }}</mat-label>
+  <br/>
+  <mat-label>Fecha de salida: {{ this.movie.releaseDate }}</mat-label>
+  <br/>
+  <mat-label>Promedio de votos: {{ this.movie.voteAvg }}</mat-label>
+  <br/>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cerrar</button>
+</mat-dialog-actions>
