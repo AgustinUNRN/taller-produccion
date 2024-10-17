@@ -23,7 +23,8 @@ export const navigation = {
     pays:"pays",
   endorsements: "endorsements",
   movies: "movies",
-  moviesAdmin: "movies-admin"
+  moviesAdmin: "movies-admin",
+  genres: "genres-admin"
 
 
 }

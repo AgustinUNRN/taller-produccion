@@ -37,4 +37,10 @@ export const commandMoviesEndpoint = {
 export const queryGenreEndpoint = {
   findByName: environment.baseUrl + query + genreBaseUrl + '/find-by-name',
   findAll: environment.baseUrl + query + genreBaseUrl,
+  findById: environment.baseUrl + query + genreBaseUrl + path,
+
+};
+export const commandGenreEndpoint = {
+  url: environment.baseUrl + command + genreBaseUrl ,
+
 };

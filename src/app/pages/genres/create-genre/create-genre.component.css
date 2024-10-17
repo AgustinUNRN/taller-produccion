@@ -1,0 +1,34 @@
+.provider-container{
+  margin: 30px;
+  border: 1px solid #d8d8d8;
+  background-color: #FFFFFF;
+}
+h5{
+  color:#1b2437;
+}
+input{
+  color:#1b2437;
+}
+.carga-ingreso-title{
+  text-align:center;
+  padding:10px;
+  font-size:x-large;
+}
+.div-form{
+  text-align:center;
+}
+.buttons{
+  text-align:center;
+}
+
+.divDeForm{
+  text-align: center;
+  padding: 20px;
+}
+
+.button-save{
+  width: 150px;
+  margin:4px;
+}
+
+

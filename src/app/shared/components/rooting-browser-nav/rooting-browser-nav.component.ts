@@ -79,7 +79,7 @@ export class RootingBrowserNavComponent implements OnInit {
         label: 'Peliculas',
         icon: 'pi pi-tag', separator: false,
       },
-      {id: 'genders', routerLink: 'genders/list', label: 'Generos', icon: 'pi pi-box', separator: false},
+      {id: 'genders', routerLink: 'genres-admin/list', label: 'Generos', icon: 'pi pi-box', separator: false},
       {id: 'offer', routerLink: 'offers/list', label: 'Ofertas', icon: 'pi pi-dollar', separator: false},
 
     ];

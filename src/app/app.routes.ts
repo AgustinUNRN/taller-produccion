@@ -6,6 +6,8 @@ import {AuthKeycloakGuard} from "./core/init/auth-keycloak.guard";
 import {CreateMovieComponent} from "./pages/movies/create-movie/create-movie.component";
 import {ListMoviesAdminComponent} from "./pages/movies/list-movies-admin/list-movies-admin.component";
 import { MovieDetailComponent } from './shared/components/movie-detail/movie-detail.component';
+import {ListGenresComponent} from "./pages/genres/list-genres/list-genres.component";
+import {CreateGenreComponent} from "./pages/genres/create-genre/create-genre.component";
 
 
 export const routes: Routes = [
@@ -21,6 +23,13 @@ export const routes: Routes = [
           {path: navigation.list, component: ListMoviesAdminComponent},
           {path: navigation.register, component: CreateMovieComponent},
           {path: navigation.update + navigation.id, component: CreateMovieComponent},
+        ]
+      },
+      {
+        path: navigation.genres, canActivate: [AuthKeycloakGuard], children: [
+          {path: navigation.list, component: ListGenresComponent},
+          {path: navigation.register, component: CreateGenreComponent},
+          {path: navigation.update + navigation.id, component: CreateGenreComponent},
         ]
       },
       {path: 'home', component: ListMoviesComponent},

@@ -1,0 +1,26 @@
+<p-toast></p-toast>
+<div class="container">
+
+  <h5 style="color: white; text-align: center">{{ this.isUpdate ? 'Actualizar' : 'Registrar nuevo' }} genero</h5>
+  <div class="divDeForm ">
+
+    <form [formGroup]="this.genreForm" class="form">
+      <div class="block">
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Nombre</mat-label>
+          <input type="text" matInput placeholder="Indique el titulo" formControlName="name" [maxLength]="255">
+        </mat-form-field>
+      </div>
+      <div class="block">
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Descripcion</mat-label>
+          <input type="text" matInput placeholder="Indique la descripcion" formControlName="description" [maxLength]="255">
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="buttons">
+    <button id="guardar" mat-flat-button color="primary" (click)="save()" [disabled]="!genreForm.valid">Guardar</button>
+    <button mat-raised-button color="primary" (click)="navigateToList()">Cancelar</button>
+  </div>
+</div>
