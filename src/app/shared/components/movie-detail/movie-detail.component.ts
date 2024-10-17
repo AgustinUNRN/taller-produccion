@@ -9,11 +9,12 @@ import { Actor } from '../../../core/models/actor';
 import { MovieFormat } from '../../../core/models/movie-format';
 import {Movie} from "../../../core/models/movie";
 import {AuthService} from "../../../core/services/auth.service";
+import {DatePipe} from "@angular/common";
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [ButtonModule],
+  imports: [ButtonModule, DatePipe],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.css',
 })
@@ -22,7 +23,6 @@ export class MovieDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
     private authService: AuthService,
     private movieService: MovieService
   ) {}

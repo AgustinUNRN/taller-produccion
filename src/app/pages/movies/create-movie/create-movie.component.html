@@ -1,2 +1,126 @@
-<p>create-movie works!</p>
-fsafds
+
+<p-toast></p-toast>
+<div class="container">
+
+  <h5 style="color: white; text-align: center">{{ this.isUpdate ? 'Actualizar' : 'Registrar nueva' }} pelicula</h5>
+  <div class="divDeForm ">
+
+    <form [formGroup]="this.movieForm" class="form">
+      <div class="block">
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Titulo</mat-label>
+          <input type="text" matInput placeholder="Indique el titulo" formControlName="title" [maxLength]="255">
+        </mat-form-field>
+      </div>
+      <div class="block">
+
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Fecha de lanzamiento</mat-label>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker touchUi #picker></mat-datepicker>
+          <input matInput [matDatepicker]="picker" formControlName="releaseDate">
+        </mat-form-field>
+      </div>
+      <div class="block">
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Descripcion</mat-label>
+          <input type="text" matInput placeholder="Indique la descripcion" formControlName="description"
+                 [maxLength]="255">
+        </mat-form-field>
+      </div>
+      <div class="block">
+
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Precio</mat-label>
+          <input type="number" matInput placeholder="Indique el precio" formControlName="price" [maxLength]="255">
+        </mat-form-field>
+      </div>
+      <div class="block">
+
+        <mat-form-field appearance="fill" style="width: 30%">
+          <mat-label>Url de la imagen</mat-label>
+          <input type="text" matInput placeholder="Indique la url de la imagen" formControlName="imageUrl"
+                 [maxLength]="255">
+        </mat-form-field>
+      </div>
+      <div class="block">
+
+        <mat-form-field style="width: 30%">
+          <mat-label>Indique la condicion de la pelicula</mat-label>
+          <mat-select required formControlName="movieCondition">
+            <mat-option value="NEW">Nueva</mat-option>
+            <mat-option value="USED">Usada</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="block">
+        <mat-form-field style="width: 30%">
+          <mat-label>Indique el formato</mat-label>
+          <mat-select required formControlName="format">
+            <mat-option value="DVD">DVD</mat-option>
+            <mat-option value="BLU_RAY">Bluray</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="block">
+        <mat-form-field style="width: 30%">
+          <mat-label>Indique el genero</mat-label>
+          <mat-select required formControlName="genre">
+            @for (genre of genres; track genre) {
+              <mat-option [value]="genre.id">{{ genre.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="block">
+        <mat-form-field class="example-chip-list" style="width: 30%">
+          <mat-label>Ingrese los directores</mat-label>
+          <mat-chip-grid #chipGrid aria-label="Directores" required>
+            @for (director of directors(); track director) {
+              <mat-chip-row (removed)="removeDirector(director)">
+                {{ director.name }}
+
+              </mat-chip-row>
+            }
+            <input
+              placeholder="Nuevo director"
+              [matChipInputFor]="chipGrid"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              [matChipInputAddOnBlur]="addOnBlur"
+              (matChipInputTokenEnd)="addDirector($event)"
+            />
+          </mat-chip-grid>
+        </mat-form-field>
+      </div>
+      <div class="block">
+        <mat-form-field class="example-chip-list" style="width: 30%">
+          <mat-label>Ingrese los actores</mat-label>
+          <mat-chip-grid #chipGrid2 aria-label="Actores" >
+            @for (actor of actors(); track actor) {
+              <mat-chip-row (removed)="removeActor(actor)" disableRipple>
+                {{ actor.name }}
+                <button matChipRemove [attr.aria-label]="'remove ' + actor.name">
+                  <mat-icon>cancel</mat-icon>
+                  b
+
+                </button>
+              </mat-chip-row>
+            }
+            <input
+              placeholder="Nuevo actor"
+              [matChipInputFor]="chipGrid2"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              [matChipInputAddOnBlur]="addOnBlur"
+              (matChipInputTokenEnd)="addActor($event)"
+            />
+          </mat-chip-grid>
+        </mat-form-field>
+      </div>
+
+    </form>
+  </div>
+  <div class="buttons">
+    <button id="guardar" mat-flat-button color="primary" (click)="save()" [disabled]="!movieForm.valid">Guardar</button>
+    <button mat-raised-button color="primary" (click)="navigateToList()">Cancelar</button>
+  </div>
+</div>

@@ -17,6 +17,8 @@ import {AuthService} from "../../../core/services/auth.service";
 import {ListMoviesAdminComponent} from "../../../pages/movies/list-movies-admin/list-movies-admin.component";
 import {MovieService} from "../../../core/services/movie.service";
 import {FormsModule} from "@angular/forms";
+import {InputGroupModule} from "primeng/inputgroup";
+import {ToastModule} from "primeng/toast";
 
 @Component({
   selector: 'app-rooting-browser-nav',
@@ -40,7 +42,9 @@ import {FormsModule} from "@angular/forms";
     Button,
     SplitButtonModule,
     ListMoviesAdminComponent,
-    FormsModule
+    FormsModule,
+    InputGroupModule,
+    ToastModule
   ],
   standalone: true
 })
@@ -51,6 +55,7 @@ export class RootingBrowserNavComponent implements OnInit {
 
   constructor(private router: Router,
               private movieService: MovieService,
+              private messageService: MessageService,
               protected authService: AuthService) {
   }
 
@@ -70,7 +75,7 @@ export class RootingBrowserNavComponent implements OnInit {
     return [
       {
         id: 'movies',
-        routerLink: 'movies/list',
+        routerLink: 'movies-admin/list',
         label: 'Peliculas',
         icon: 'pi pi-tag', separator: false,
       },
@@ -94,17 +99,29 @@ export class RootingBrowserNavComponent implements OnInit {
 
   findByTitle() {
     if(!this.title){
-      this.movieService.page(0, 20).subscribe(res=>{
-        this.movieService.movies = res.content;
-      });
+      this.messageService.add({severity:'warn', summary:'Ups, algo paso', detail:'Debe ingresar un titulo'});
+      this.findByPage();
+
       return;
     }
     this.movieService.allByTitle(this.title).subscribe(res=>{
+      if(res.length === 0){
+        this.findByPage();
+        this.messageService.add({severity:'warn', summary:'Ups, algo paso', detail:'No se encontraron resultados'});
+
+        return;
+      }
       this.movieService.movies = res;
     })
   }
 
   goBack(): void {
     this.router.navigate(['/pages/home']).then();
+  }
+
+  private findByPage() {
+    this.movieService.page(0, 20).subscribe(res=>{
+      this.movieService.movies = res.content;
+    });
   }
 }

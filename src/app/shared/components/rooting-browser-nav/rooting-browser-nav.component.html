@@ -5,7 +5,7 @@
         @if (this.authService.sidenavFiltersVisible) {
           <i class="pi pi-chip-remove-icon"></i>
           <app-sidenav-filters></app-sidenav-filters>
-        }@else{
+        } @else {
           <p-button matTooltip="Volver al catalogo" icon="pi pi-home" [raised]="true" (click)="goBack()"></p-button>
 
         }
@@ -14,8 +14,13 @@
       </div>
       <div class="p-toolbar-group-center">
     <span class="p-input-icon-left">
+      <p-inputGroup>
+
       <input type="text" pInputText placeholder="Buscar" [(ngModel)]="title" class="w-8rem sm:w-auto "
              style="margin-right: 4px" (keyup.enter)="findByTitle()"/>
+      <button type="button" pButton icon="pi pi-search" matTooltip="Buscar" (click)="findByTitle()"></button>
+      </p-inputGroup>
+
     </span>
       </div>
       <div class="p-toolbar-group-end">
@@ -33,16 +38,19 @@
     </p-toolbar>
   </div>
 
-  <div>
-    <router-outlet></router-outlet>
-  </div>
-
+<p-toast></p-toast>
 
 } @else {
-  <p-menubar [model]="routes"/>
-  <app-list-movies-admin></app-list-movies-admin>
+    <p-menubar [model]="routes">
+      <ng-template pTemplate="end">
+        <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()"/>
+
+      </ng-template>
+    </p-menubar>
+
+
+
 }
 
-
-
+<router-outlet></router-outlet>
 

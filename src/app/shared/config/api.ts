@@ -25,9 +25,13 @@ export const queryMoviesEndpoint = {
   findById: environment.baseUrl + query + movieBaseUrl + path,
   findByCommerce: environment.baseUrl + query + movieBaseUrl + path + commerce + path,
   findByTitle: environment.baseUrl + query + movieBaseUrl + path + title + path ,
-
-
-
+}
+export const commandMoviesEndpoint = {
+  create: environment.baseUrl + command + movieBaseUrl,
+  update: environment.baseUrl + command + movieBaseUrl,
+  delete: environment.baseUrl + command + movieBaseUrl,
+  uploadImage: environment.baseUrl + command + movieBaseUrl + path + image,
+  deleteImage: environment.baseUrl + command + movieBaseUrl + path + image,
 }
 // Genre endpoints
 export const queryGenreEndpoint = {

@@ -6,18 +6,19 @@ import {Vote} from "./vote";
 import {Actor} from "./actor";
 
 export class Movie {
-  id!: string;
-  title!: string;
-  director!: string;
-  genre!: Genre;
+  id: string = '';
+  title: string = '';
+  director: string = '';
+  genre: Genre = new Genre();
   releaseDate!: Date;
-  price!: number; // En TypeScript no hay BigDecimal, pero puedes manejarlo como number.
+  price: number = 0; // En TypeScript no hay BigDecimal, pero puedes manejarlo como number.
   directors: Director[] = [];
   actors: Actor[] = [];
-  imageUrl!: string; // URL es una clase nativa en JavaScript/TypeScript.
+  imageUrl: string = ''; // URL es una clase nativa en JavaScript/TypeScript.
   movieCondition!: MovieCondition;
   format!: MovieFormat;
   votes: Vote[] = [];
-  voteAvg!: number;
+  voteAvg: number = 0;
+  description: string = '';
 
 }

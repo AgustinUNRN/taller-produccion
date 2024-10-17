@@ -18,9 +18,9 @@ export const routes: Routes = [
       },
       {
         path: navigation.moviesAdmin, canActivate: [AuthKeycloakGuard], children: [
-          {path: navigation.register, component: CreateMovieComponent, loadChildren: () => import('./pages/movies/create-movie/create-movie-routing.module').then(r => r.CreateMovieRoutingModule)},
-          {path: navigation.update + navigation.id, component: CreateMovieComponent},
           {path: navigation.list, component: ListMoviesAdminComponent},
+          {path: navigation.register, component: CreateMovieComponent},
+          {path: navigation.update + navigation.id, component: CreateMovieComponent},
         ]
       },
       {path: 'home', component: ListMoviesComponent},

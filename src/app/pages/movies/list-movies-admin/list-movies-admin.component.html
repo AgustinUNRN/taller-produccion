@@ -24,8 +24,8 @@
         <td>{{ movie.releaseDate | date: 'dd/MM/yyyy' }}</td>
         <td>{{ movie.price }}</td>
         <td>
-          <i class="pi pi-align-center action-icon cursor-pointer pr-3" matTooltip="Ver detalle"></i>
-          <i class="pi pi-file-edit action-icon cursor-pointer pr-3" matTooltip="Editar"></i>
+          <i class="pi pi-align-center action-icon cursor-pointer pr-3" matTooltip="Ver detalle" (click)="goToDetail(movie.id)"></i>
+          <i class="pi pi-file-edit action-icon cursor-pointer pr-3" matTooltip="Editar" (click)="gotToUpdate(movie.id)"></i>
           <i class="pi pi-trash action-icon cursor-pointer" matTooltip="Eliminar"></i>
         </td>
       </tr>

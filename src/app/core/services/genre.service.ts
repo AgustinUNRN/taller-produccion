@@ -11,7 +11,7 @@ import { queryGenreEndpoint } from '../../shared/config/api';
 })
 export class GenreService {
   genres: Genre[] = [
-    { id: '1', name: 'Action', description: 'Action movies' },
+    { id: '285c2714-e93a-4a3a-aa6f-091fa520ba3b', name: 'Action', description: 'Action movies' },
     { id: '2', name: 'Comedy', description: 'Comedy movies' },
     { id: '3', name: 'Drama', description: 'Drama movies' },
     // Añade más géneros mockeados según sea necesario

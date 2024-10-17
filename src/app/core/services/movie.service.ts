@@ -1,9 +1,10 @@
-import { HttpClient } from "@angular/common/http";
+import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
 import {Injectable} from "@angular/core";
-import {queryMoviesEndpoint} from "../../shared/config/api";
+import {commandMoviesEndpoint, queryMoviesEndpoint} from "../../shared/config/api";
 import {PageRequest} from "../../shared/utils/PageRequest";
 import {Movie} from "../models/movie";
+import {Genre} from "../models/genre";
 
 
 @Injectable({
@@ -30,10 +31,16 @@ export class MovieService {
   }
 
 
-
   allByTitle(title: string) {
     return this.http.get<any>(queryMoviesEndpoint.findByTitle + title,
-      {
-      });
+      {});
+  }
+
+  create(movie: Movie) {
+    return this.http.post(commandMoviesEndpoint.create, movie);
+  }
+
+  update(movie: Movie) {
+    return this.http.put(commandMoviesEndpoint.update, movie);
   }
 }
