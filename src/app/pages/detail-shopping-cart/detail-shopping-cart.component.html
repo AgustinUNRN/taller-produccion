@@ -1,0 +1,60 @@
+<div style="margin: 10px; border-radius: 5px;">
+  <div class="flex" style="margin: 10px; border-radius: 5px;">
+    <div
+      class="flex-1  align-items-center justify-content-center border-round border-1 font-bold m-2 px-5 py-3 border-round"
+      style="    margin-right: 25px !important;
+    margin-left: 300px !important;">
+      @for (movieItem of this.shoppingCart.movieItems; track movieItem) {
+        <div class="flex">
+          <div class="block">
+            <img src="{{ movieItem.imageUrl }}" alt="movieItem.movie.title" style="width: 100px; height: 100px;">
+          </div>
+          <div class="flex-1 p-3" style="width: 250px">
+            <mat-label>{{ movieItem.title }}</mat-label>
+
+          </div>
+
+          <div class="flex-1" style=" padding-top: 50px;">
+            <p-inputNumber
+              [ngModel]="movieItem.quantity"
+              (ngModelChange)="executeAction($event, movieItem)"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              inputId="horizontal"
+              [min]="1"
+              incrementButtonIcon="pi pi-plus"
+              decrementButtonIcon="pi pi-minus"
+
+            />
+          </div>
+          <div class="block">
+            <mat-label style="font-size: 18px">{{ movieItem.price | currency:'$':'symbol':'3.2-2':'ar' }}</mat-label>
+          </div>
+
+        </div>
+
+        <div style="text-align: start;
+        margin-left: 100px;">
+          <p-button label="Eliminar" [text]="true" (click)="deleteMovieItem(movieItem)"/>
+
+        </div>
+        <hr style="; margin: 5px">
+
+      }
+    </div>
+    <div class=" flex align-items-center justify-content-center bg-primary font-bold m-2 px-5 py-3 border-round" style=" height: 300px;   margin-right: 200px !important;
+}">
+      <div class="block">
+        <mat-label>Resumen de la compra</mat-label>
+        <hr style="font-size: 50px">
+
+        <div>
+          <mat-label>Total:</mat-label>
+        </div>
+        <p-button label="Ir al menu principal" severity="warning" (click)="this.router.navigate(['/pages/home']).then()"
+                  [text]="true"/>
+
+      </div>
+    </div>
+  </div>
+</div>
