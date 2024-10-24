@@ -11,6 +11,7 @@ import {Router} from "@angular/router";
 import {MovieService} from "../../core/services/movie.service";
 import {MovieItem} from "../../core/models/movie-item";
 import {MessageService} from "primeng/api";
+import {ToastModule} from "primeng/toast";
 
 @Component({
   selector: 'app-detail-shopping-cart',
@@ -22,7 +23,8 @@ import {MessageService} from "primeng/api";
     InputNumberModule,
     FormsModule,
     MatPrefix,
-    CurrencyPipe
+    CurrencyPipe,
+    ToastModule
   ],
   templateUrl: './detail-shopping-cart.component.html',
   styleUrl: './detail-shopping-cart.component.css'
@@ -53,22 +55,34 @@ export class DetailShoppingCartComponent implements OnInit {
       this.shoppingCartService.reduceStockMovieItem(this.shoppingCart.id, movieItem).subscribe(()=>{
         this.messageService.add({severity:'success', summary:'Success', detail:'Item reducido del carrito'});
         this.shoppingCartService.amountOfProductsInCart = this.shoppingCartService.amountOfProductsInCart - 1;
+        this.ngOnInit();
       });
     } else {
       this.shoppingCartService.incrementMovieItem(this.shoppingCart.id, movieItem).subscribe(()=>{
         this.messageService.add({severity:'success', summary:'Success', detail:'Item agregado al carrito'});
         this.shoppingCartService.amountOfProductsInCart = this.shoppingCartService.amountOfProductsInCart + 1;
+        this.ngOnInit();
       });
     }}
 
 
   deleteMovieItem(movieItem: MovieItem) {
-    this.shoppingCartService.deleteMovieItem(this.shoppingCart.id, movieItem).subscribe(()=>{
+    this.shoppingCartService.deleteMovieItem(this.shoppingCart.id, movieItem).subscribe(()=> {
       this.messageService.add({severity:'success', summary:'Success', detail:'Item eliminado del carrito'});
       this.shoppingCartService.getAmountOfProductsInCart(this.authService.getUserId()).subscribe(amount => {
         this.shoppingCartService.amountOfProductsInCart = amount;
       });
       this.shoppingCart.movieItems = this.shoppingCart.movieItems.filter(item => item.id !== movieItem.id);
     });
+  }
+
+  pay() {
+    this.messageService.add({severity:'success', summary:'Success', detail:'Enviando a la página de pago...'});
+    //this.router.navigate(['/pay']).then();
+
+  }
+
+  getQuantity() {
+    return this.shoppingCart.movieItems.map(item => item.quantity).reduce((a, b) => a + b, 0);
   }
 }
