@@ -19,6 +19,7 @@ import {MovieService} from "../../../core/services/movie.service";
 import {FormsModule} from "@angular/forms";
 import {InputGroupModule} from "primeng/inputgroup";
 import {ToastModule} from "primeng/toast";
+import {ShoppingCartService} from "../../../core/services/shopping-cart.service";
 
 @Component({
   selector: 'app-rooting-browser-nav',
@@ -52,17 +53,21 @@ import {ToastModule} from "primeng/toast";
 export class RootingBrowserNavComponent implements OnInit {
   public routes: MenuItem[] = [];
   title!: string;
-
   constructor(private router: Router,
               private movieService: MovieService,
               private messageService: MessageService,
+              protected shoppingCartService: ShoppingCartService,
               protected authService: AuthService) {
   }
 
   ngOnInit(): void {
     this.routes = this.generateRoutes();
     this.addIndexToRoutes();
-
+    if(this.authService.isLogged()){
+      this.shoppingCartService.getAmountOfProductsInCart(this.authService.getUserId()).subscribe(res=>{
+        this.shoppingCartService.amountOfProductsInCart = res;
+      });
+    }
   }
 
   private addIndexToRoutes() {
@@ -101,9 +106,9 @@ export class RootingBrowserNavComponent implements OnInit {
     if(!this.title){
       this.messageService.add({severity:'warn', summary:'Ups, algo paso', detail:'Debe ingresar un titulo'});
       this.findByPage();
-
       return;
     }
+    this.router.navigate(['/pages/home']).then();
     this.movieService.allByTitle(this.title).subscribe(res=>{
       if(res.length === 0){
         this.findByPage();
@@ -122,6 +127,12 @@ export class RootingBrowserNavComponent implements OnInit {
   private findByPage() {
     this.movieService.page(0, 20).subscribe(res=>{
       this.movieService.movies = res.content;
+
     });
+  }
+
+
+  gotToCartDetail() {
+    this.router.navigate(['/pages/shopping-cart/detail']).then();
   }
 }

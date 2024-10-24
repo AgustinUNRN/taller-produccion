@@ -10,6 +10,7 @@ export const navigation = {
     sales : 'sales',
     productTypes : 'product-types',
     list : 'list',
+    detail : 'detail',
     register : 'register',
     providers : 'providers',
     brands : 'brands',
@@ -24,7 +25,8 @@ export const navigation = {
   endorsements: "endorsements",
   movies: "movies",
   moviesAdmin: "movies-admin",
-  genres: "genres-admin"
+  genres: "genres-admin",
+  shoppingCart: "shopping-cart",
 
 
 }

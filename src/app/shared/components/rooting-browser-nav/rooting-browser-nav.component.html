@@ -24,13 +24,17 @@
     </span>
       </div>
       <div class="p-toolbar-group-end">
-        <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 1rem" value="2"
-           matTooltip="Ver el carrito"></i>
+
         @if (!this.authService.isLogged()) {
+
           <p-button label="Iniciar Sesión" [outlined]="true" class="action-icon change-color" (click)="login()"/>
           <p-button label="Registrarse" [outlined]="true" class="action-icon change-color" (click)="register()"/>
 
         } @else {
+          <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 1rem"
+             (click)="gotToCartDetail()"
+             [value]="shoppingCartService.amountOfProductsInCart"
+             matTooltip="Ver el carrito"></i>
           <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()"/>
         }
 
