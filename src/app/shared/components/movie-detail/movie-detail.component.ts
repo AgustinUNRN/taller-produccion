@@ -20,7 +20,8 @@ import {DatePipe} from "@angular/common";
 })
 export class MovieDetailComponent implements OnInit {
   movie!: Movie;
-
+  comment: string = '';
+  rating: number = 0;
   constructor(
     private route: ActivatedRoute,
     private authService: AuthService,
@@ -39,5 +40,17 @@ export class MovieDetailComponent implements OnInit {
       });
     }
   }
+  buyMovie() {
+    console.log('Comprar película');
+  }
 
+  addToCart() {
+    console.log('Agregar al carrito');
+  }
+
+  submitComment() {
+    console.log('Comentario:');
+    console.log('Rating:');
+    // Aquí puedes agregar la lógica para enviar el comentario y la calificación al servidor
+  }
 }

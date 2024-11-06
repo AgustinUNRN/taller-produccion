@@ -1,10 +1,59 @@
-
-<div class="movie-detail">
-    <h1>{{ movie.title }}</h1>
-    <img [src]="movie.imageUrl" alt="{{ movie.title }}" class="movie-image">
-    <p><strong>Dia de lanzamiento:</strong> {{ movie.releaseDate | date: 'dd/MM/yyyy' }}</p>
-    <p><strong>Precio: $</strong> {{ movie.price }}</p>
-    <p><strong>Condicion:</strong> {{ movie.movieCondition }}</p>
-    <p><strong>Formato:</strong> {{ movie.format }}</p>
-    <p><strong>Votos:</strong> {{ movie.voteAvg }}</p>
+<div class="movie-detail-container">
+    <div class="left-panel">
+        <div class="image-container">
+            <img [src]="movie.imageUrl" alt="{{ movie.title }}" class="movie-image">
+        </div>
+        <div class="movie-info">
+            <h1>DETALLE</h1>
+            <p><strong>Título:</strong> {{ movie.title }}</p>
+            <p><strong>Género:</strong> {{ movie.genre.name }}</p>
+            <p><strong>Director/es:</strong> {{ movie.director }}</p>
+            <p><strong>Actores:</strong> {{ movie.actors }}</p>
+            <p><strong>Estreno:</strong> {{ movie.releaseDate | date:'dd-MM-yyyy' }}</p>
+            <p><strong>Formmato:</strong> {{ movie.format }}</p>
+            <p><strong>Condición:</strong> {{ movie.movieCondition }}</p>
+            <p><strong>Calificación:</strong> {{ movie.voteAvg }}</p>
+        </div>
+        <div class="comments-movie">
+            <h2>Comentarios</h2>
+            <div class="comment" *ngFor="let comment of movie.comments">
+                <p><strong>Usuario:</strong> {{ comment.user }}</p>
+                <p><strong>Fecha:</strong> {{ comment.date | date:'dd-MM-yyyy' }}</p>
+                <p><strong>Comentario:</strong> {{ comment.comment }}</p>
+                <p><strong>Calificación:</strong> {{ comment.rating }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="right-panel">
+        <div class="right-content">
+            <p><strong>Condición:</strong> {{movie.movieCondition}}</p>
+            <h1>{{ movie.title }}</h1>
+            <p><strong>Calificación:</strong> {{ movie.voteAvg }}</p>
+            <p><strong>Precio: $</strong> {{ movie.price }}</p>
+            <button (click)="buyMovie()">Comprar</button>
+            <button (click)="addToCart()">Agregar al carrito</button>
+        </div>
+        <div class="synopsis">
+            <h2>Sinopsis</h2>
+            <p>{{ movie.description }}</p>
+        </div>
+        <div class="comments-section">
+          <!--<textarea [(ngModel)]="comment" placeholder="Escribe tu comentario aquí..."></textarea>-->  
+        <textarea placeholder="Escribe tu comentario aquí..."></textarea>
+            <div class="rating">
+                <label *ngFor="let star of [1, 2, 3, 4, 5]">
+                    <!--<input type="radio" name="rating" [value]="star" [(ngModel)]="rating">-->
+                    <input type="radio" name="rating" [value]="star" []="rating">
+                    <span class="star">&#9733;</span>
+                </label>
+            </div>
+            <div class="rating-box">
+                <label for="rating">Puntuación: <select id="rating">
+                    <option *ngFor="let star of [1, 2, 3, 4, 5]" [value]="star">{{ star }}</option>
+                </select></label>
+                
+            </div>
+            <button (click)="submitComment()">Publicar</button>
+        </div>
+    </div>
 </div>

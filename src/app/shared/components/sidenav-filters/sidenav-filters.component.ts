@@ -24,6 +24,10 @@ export class SidenavFiltersComponent {
   ngOnInit(): void {
     this.genreService.getGeneros().subscribe(
       (data) => {
+        console.log("gola");
+        if (data.isEmpty) {
+          console.error('No se encontraron géneros');
+        }
         this.genres = data;
       },
       (error) => {

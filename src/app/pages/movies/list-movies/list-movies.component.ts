@@ -83,17 +83,4 @@ export class ListMoviesComponent implements OnInit {
       this.authService.login();
     }
   }
-
-  addToFavorites($event: MouseEvent) {
-    $event.stopPropagation();
-    if (this.authService.isLogged()) {
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Mensaje informativo',
-        detail: 'Película agregada a favoritos'
-      });
-    } else {
-      this.authService.login();
-    }
-  }
 }
