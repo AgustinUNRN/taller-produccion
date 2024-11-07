@@ -30,8 +30,10 @@
             <h1>{{ movie.title }}</h1>
             <p><strong>Calificación:</strong> {{ movie.voteAvg }}</p>
             <p><strong>Precio: $</strong> {{ movie.price }}</p>
-            <button (click)="buyMovie()">Comprar</button>
-            <button (click)="addToCart()">Agregar al carrito</button>
+            <p-button class="flex-auto md:flex-initial white-space-nowrap button-spacing" label="Comprar ahora"
+                (click)="buyMovie()" />
+            <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial white-space-nowrap button-spacing second-button"
+                label="Agregar al carrito" (click)="addToCart($event,movie)" />
         </div>
         <div class="synopsis">
             <h2>Sinopsis</h2>
@@ -53,7 +55,7 @@
                 </select></label>
                 
             </div>
-            <button (click)="submitComment()">Publicar</button>
+            <p-button class="flex-auto md:flex-initial white-space-nowrap" label="Publicar comentario" (click)="submitComment()" />
         </div>
     </div>
 </div>

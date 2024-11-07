@@ -183,3 +183,13 @@
     border-radius: 4px;
     border: 1px solid #ccc;
 }
+
+.button-spacing {
+    margin-right: 10px;
+    /* Ajusta el valor según sea necesario */
+}
+
+.second-button {
+    margin-top: 20px;
+    /* Ajusta el valor según sea necesario */
+}
