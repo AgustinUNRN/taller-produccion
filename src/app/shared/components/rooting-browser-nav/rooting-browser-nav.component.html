@@ -13,7 +13,7 @@
 
       </div>
       <div class="p-toolbar-group-center">
-    <span class="p-input-icon-left">
+    <span class="p-input-icon-left" >
       <p-inputGroup>
 
       <input type="text" pInputText placeholder="Buscar" [(ngModel)]="title" class="w-8rem sm:w-auto "
@@ -27,15 +27,15 @@
 
         @if (!this.authService.isLogged()) {
 
-          <p-button label="Iniciar Sesión" [outlined]="true" class="action-icon change-color" (click)="login()"/>
-          <p-button label="Registrarse" [outlined]="true" class="action-icon change-color" (click)="register()"/>
+          <p-button label="Iniciar Sesión" [outlined]="true" class="action-icon change-color" (click)="login()" matTooltip="Iniciar Sesión"/>
+          <p-button label="Registrarse" [outlined]="true" class="action-icon change-color" (click)="register()" matTooltip="Registrarse"/>
 
         } @else {
           <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 1rem"
              (click)="gotToCartDetail()"
              [value]="shoppingCartService.amountOfProductsInCart"
              matTooltip="Ver el carrito"></i>
-          <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()"/>
+          <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()" matTooltip="Cerrar Sesión"/>
         }
 
       </div>
@@ -47,7 +47,7 @@
 } @else {
     <p-menubar [model]="routes">
       <ng-template pTemplate="end">
-        <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()"/>
+        <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()" matTooltip="Cerrar Sesión"/>
 
       </ng-template>
     </p-menubar>

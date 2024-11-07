@@ -6,13 +6,11 @@
         <div class="movie-info">
             <h1>DETALLE</h1>
             <p><strong>Título:</strong> {{ movie.title }}</p>
-            <p><strong>Género:</strong> {{ movie.genre.name }}</p>
             <p><strong>Director/es:</strong> {{ movie.director }}</p>
             <p><strong>Actores:</strong> {{ movie.actors }}</p>
-            <p><strong>Estreno:</strong> {{ movie.releaseDate | date:'dd-MM-yyyy' }}</p>
-            <p><strong>Formmato:</strong> {{ movie.format }}</p>
-            <p><strong>Condición:</strong> {{ movie.movieCondition }}</p>
-            <p><strong>Calificación:</strong> {{ movie.voteAvg }}</p>
+            <p><strong>Formato:</strong> {{ movie.format }}</p>
+            <p><strong>Género:</strong> {{ movie.genre.name }}</p>
+            <p><strong>Año de lanzamiento:</strong> {{ movie.releaseDate | date:'dd-MM-yyyy' }}</p>
         </div>
         <div class="comments-movie">
             <h2>Comentarios</h2>
