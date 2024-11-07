@@ -8,6 +8,7 @@ import {ListMoviesAdminComponent} from "./pages/movies/list-movies-admin/list-mo
 import { MovieDetailComponent } from './shared/components/movie-detail/movie-detail.component';
 import {ListGenresComponent} from "./pages/genres/list-genres/list-genres.component";
 import {CreateGenreComponent} from "./pages/genres/create-genre/create-genre.component";
+import {DetailShoppingCartComponent} from "./pages/detail-shopping-cart/detail-shopping-cart.component";
 
 
 export const routes: Routes = [
@@ -30,6 +31,11 @@ export const routes: Routes = [
           {path: navigation.list, component: ListGenresComponent},
           {path: navigation.register, component: CreateGenreComponent},
           {path: navigation.update + navigation.id, component: CreateGenreComponent},
+        ]
+      },
+      {
+        path: navigation.shoppingCart, canActivate: [AuthKeycloakGuard], children: [
+          {path: navigation.detail, component: DetailShoppingCartComponent},
         ]
       },
       {path: 'home', component: ListMoviesComponent},

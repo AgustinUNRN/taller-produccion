@@ -11,7 +11,10 @@ import {PageRequest} from "../../../shared/utils/PageRequest";
 import {AuthService} from "../../../core/services/auth.service";
 import {ToastModule} from "primeng/toast";
 import {MessageService} from "primeng/api";
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
+import {ShoppingCartService} from "../../../core/services/shopping-cart.service";
+import {Movie} from "../../../core/models/movie";
+import {MovieItem} from "../../../core/models/movie-item";
 
 @Component({
   selector: 'app-list-movies',
@@ -42,8 +45,10 @@ export class ListMoviesComponent implements OnInit {
     protected movieService: MovieService,
     private messageService: MessageService,
     private authService: AuthService,
+    private shoppingCartService: ShoppingCartService,
     private router: Router
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.movieService
@@ -62,7 +67,7 @@ export class ListMoviesComponent implements OnInit {
 
   onMovieDetailClick(movieId: string): void {
     console.log('movieId', movieId);
-    this.router.navigate(['/pages/movie-detail',movieId]).then();
+    this.router.navigate(['/pages/movie-detail', movieId]).then();
   }
 
   onPageChange(event: PaginatorState) {
@@ -71,16 +76,32 @@ export class ListMoviesComponent implements OnInit {
     this.ngOnInit();
   }
 
-  addToCart($event: MouseEvent) {
+  addToCart($event: MouseEvent, movie: Movie) {
+    const movieItem = this.createMovieItem(movie);
     $event.stopPropagation();
     if (this.authService.isLogged()) {
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Mensaje informativo',
-        detail: 'Película agregada al carrito',
+      this.shoppingCartService.addProductToCart(<string> this.authService.getUserId(), movieItem).subscribe(r => {
+        this.shoppingCartService.amountOfProductsInCart += 1;
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Mensaje informativo',
+          detail: 'Película agregada al carrito',
+        });
       });
+
     } else {
       this.authService.login();
     }
+  }
+
+  private createMovieItem(movie: Movie) {
+    console.log(movie);
+    const movieItem = new MovieItem();
+    movieItem.title = movie.title;
+    movieItem.price = movie.price;
+    movieItem.quantity = 1;
+    movieItem.movieId = movie.id;
+    movieItem.imageUrl = movie.imageUrl;
+    return movieItem;
   }
 }

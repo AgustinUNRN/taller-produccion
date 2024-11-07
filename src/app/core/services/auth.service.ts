@@ -41,4 +41,8 @@ export class AuthService {
   logout() {
     this.keycloak.logout().then();
   }
+
+  getUserId() {
+    return this.getToken()?.sub;
+  }
 }
