@@ -10,6 +10,8 @@ import {MatFormField, MatLabel} from "@angular/material/form-field";
 import {MatButton} from "@angular/material/button";
 import {MovieService} from "../../../core/services/movie.service";
 import {Movie} from "../../../core/models/movie";
+import {Director} from "../../../core/models/director";
+import {Actor} from "../../../core/models/actor";
 
 @Component({
   selector: 'app-dialog-detail-movie',
@@ -42,5 +44,13 @@ export class DialogDetailMovieComponent implements AfterViewInit {
 
   onNoClick(): void {
     this.dialogRef.close();
+  }
+
+  getDirectors(directors: Director[]) {
+    return directors.map(director => director.name).join(', ');
+  }
+
+  getActors(actors: Actor[]) {
+    return actors.map(actor => actor.name).join(', ');
   }
 }

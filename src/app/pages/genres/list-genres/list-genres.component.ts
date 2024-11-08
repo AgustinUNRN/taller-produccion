@@ -50,4 +50,10 @@ export class ListGenresComponent implements OnInit {
   gotToUpdate(id: string) {
     this.router.navigate(['pages/genres-admin/update', id]).then();
   }
+
+  delete(id: string) {
+    this.genreService.delete(id).subscribe(() => {
+      this.genres = this.genres.filter(genre => genre.id !== id);
+    });
+  }
 }

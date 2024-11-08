@@ -17,14 +17,16 @@ import {MatIcon} from "@angular/material/icon";
 import {LiveAnnouncer} from "@angular/cdk/a11y";
 import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {Actor} from "../../../core/models/actor";
-import {provideNativeDateAdapter} from "@angular/material/core";
+import {MAT_DATE_LOCALE, provideNativeDateAdapter} from "@angular/material/core";
 import {MatDatepickerModule} from "@angular/material/datepicker";
 import {MessageService} from "primeng/api";
 
 @Component({
   selector: 'app-create-movie',
   standalone: true,
-  providers: [provideNativeDateAdapter(), MessageService],
+  providers: [provideNativeDateAdapter(), MessageService,
+    {provide: MAT_DATE_LOCALE, useValue: 'es-ar'},
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MatLabel,

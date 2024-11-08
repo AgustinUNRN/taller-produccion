@@ -35,5 +35,9 @@ export class GenreService {
   update(genre: Genre) {
     return this.http.put(commandGenreEndpoint.url, genre);
   }
+
+  delete(id: string) {
+      return this.http.delete(commandGenreEndpoint.url + '/' + id);
+  }
 }
 
