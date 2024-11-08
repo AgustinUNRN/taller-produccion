@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Button} from "primeng/button";
 import {TagModule} from "primeng/tag";
-import {NgClass, NgForOf} from "@angular/common";
+import {DecimalPipe, NgClass, NgForOf} from "@angular/common";
 import {DataViewModule} from 'primeng/dataview';
 import {MovieService} from "../../../core/services/movie.service";
 import {OrderListModule} from "primeng/orderlist";
@@ -30,6 +30,7 @@ import {MovieItem} from "../../../core/models/movie-item";
     PaginatorModule,
     MatTooltip,
     ToastModule,
+    DecimalPipe,
   ],
   templateUrl: './list-movies.component.html',
   styleUrl: './list-movies.component.css',
@@ -79,19 +80,18 @@ export class ListMoviesComponent implements OnInit {
   addToCart($event: MouseEvent, movie: Movie) {
     const movieItem = this.createMovieItem(movie);
     $event.stopPropagation();
-    if (this.authService.isLogged()) {
-      this.shoppingCartService.addProductToCart(<string> this.authService.getUserId(), movieItem).subscribe(r => {
-        this.shoppingCartService.amountOfProductsInCart += 1;
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Mensaje informativo',
-          detail: 'Película agregada al carrito',
-        });
-      });
-
-    } else {
+    if (!this.authService.isLogged()) {
       this.authService.login();
+      return;
     }
+    this.shoppingCartService.addProductToCart(<string> this.authService.getUserId(), movieItem).subscribe(r => {
+      this.shoppingCartService.amountOfProductsInCart += 1;
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Mensaje informativo',
+        detail: 'Película agregada al carrito',
+      });
+    });
   }
 
   private createMovieItem(movie: Movie) {

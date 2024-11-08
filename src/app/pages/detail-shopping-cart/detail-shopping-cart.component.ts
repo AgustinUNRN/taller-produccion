@@ -77,6 +77,10 @@ export class DetailShoppingCartComponent implements OnInit {
   }
 
   pay() {
+    if(this.shoppingCart.movieItems.length === 0){
+      this.messageService.add({severity:'error', summary:'Error', detail:'No hay items en el carrito'});
+      return;
+    }
     this.messageService.add({severity:'success', summary:'Success', detail:'Enviando a la página de pago...'});
     //this.router.navigate(['/pay']).then();
 

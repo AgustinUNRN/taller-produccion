@@ -11,7 +11,6 @@
           </div>
           <div class="flex-1 p-3" style="width: 250px">
             <mat-label>{{ movieItem.title }}</mat-label>
-
           </div>
 
           <div class="flex-1" style=" padding-top: 50px;">
@@ -40,6 +39,11 @@
         </div>
         <hr style="; margin: 5px">
 
+      }
+      @if (shoppingCart.movieItems.length == 0){
+        <div class="flex align-items-center justify-content-center">
+          <mat-label>No hay productos en el carrito</mat-label>
+        </div>
       }
     </div>
     <div class=" flex align-items-center justify-content-center  font-bold m-2 px-5 py-3 border-round border-1" style=" height: 300px;   margin-right: 200px !important;

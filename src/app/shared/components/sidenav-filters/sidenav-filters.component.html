@@ -1,3 +1,4 @@
+<p-toast></p-toast>
 <p-sidebar #sidebarRef [(visible)]="sidebarVisible">
   <ng-template pTemplate="headless">
     <div class="flex flex-column h-full">
@@ -6,22 +7,17 @@
           <span class="font-semibold text-2xl text-primary">VIDEO CLUB</span>
         </span>
         <span>
-          <p-button type="button" (onClick)="closeCallback($event)" icon="pi pi-times" rounded="true" outlined="true" styleClass="h-2rem w-2rem"></p-button>
+          <p-button type="button" (click)="closeCallback($event)" icon="pi pi-times" rounded="true" outlined="true" styleClass="h-2rem w-2rem"></p-button>
         </span>
       </div>
       <div class="overflow-y-auto">
         <ul class="list-none p-3 m-0">
           <li *ngFor="let genre of genres">
-            <div
+            <div (click)="customFilter(genre.name, $event)"
               pRipple
-              pStyleClass="@next"
-              enterClass="hidden"
-              enterActiveClass="slidedown"
-              leaveToClass="hidden"
-              leaveActiveClass="slideup"
               class="p-3 flex align-items-center justify-content-between text-600 cursor-pointer p-ripple"
             >
-              <span class="font-medium">{{genre.name}}</span>
+              <span class="font-medium" >{{genre.name}}</span>
             </div>
           </li>
         </ul>

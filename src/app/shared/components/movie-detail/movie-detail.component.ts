@@ -9,7 +9,7 @@ import { Actor } from '../../../core/models/actor';
 import { MovieFormat } from '../../../core/models/movie-format';
 import {Movie} from "../../../core/models/movie";
 import {AuthService} from "../../../core/services/auth.service";
-import {DatePipe, NgFor} from "@angular/common";
+import {DatePipe, DecimalPipe, NgFor} from "@angular/common";
 import { ShoppingCartService } from '../../../core/services/shopping-cart.service';
 import { MessageService } from 'primeng/api';
 import { MovieItem } from '../../../core/models/movie-item';
@@ -18,7 +18,7 @@ import { MovieItem } from '../../../core/models/movie-item';
   selector: 'app-movie-detail',
   standalone: true,
   providers: [MessageService],
-  imports: [ButtonModule, DatePipe, NgFor],
+  imports: [ButtonModule, DatePipe, NgFor, DecimalPipe],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.css',
 })
@@ -53,7 +53,7 @@ export class MovieDetailComponent implements OnInit {
   submitComment() {
     console.log('Comentario:');
     console.log('Rating:');
-    // Aquí puedes agregar la lógica para enviar el comentario y la calificación al servidor
+
   }
 
   addToCart($event: MouseEvent, movie: Movie) {
@@ -101,5 +101,13 @@ export class MovieDetailComponent implements OnInit {
        default:
          return '';
      }
+  }
+
+  getDirectors(directors: Director[]) {
+    return directors.map((director) => director.name).join(', ');
+  }
+
+  getActors(actors: Actor[]) {
+    return actors.map((actor) => actor.name).join(', ');
   }
 }

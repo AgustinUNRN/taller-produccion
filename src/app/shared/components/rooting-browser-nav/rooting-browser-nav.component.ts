@@ -127,12 +127,20 @@ export class RootingBrowserNavComponent implements OnInit {
   private findByPage() {
     this.movieService.page(0, 20).subscribe(res=>{
       this.movieService.movies = res.content;
-
+      this.movieService.movies.forEach((r) => {
+        //calculate a vote avg
+        r.voteAvg = 5;
+      });
     });
   }
 
 
   gotToCartDetail() {
     this.router.navigate(['/pages/shopping-cart/detail']).then();
+  }
+
+  cleanFilter() {
+    this.title = '';
+    this.findByPage();
   }
 }

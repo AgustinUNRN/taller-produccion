@@ -43,4 +43,9 @@ export class MovieService {
   update(movie: Movie) {
     return this.http.put(commandMoviesEndpoint.update, movie);
   }
+
+  findByGenre(name: string) {
+    console.log(name);
+    return this.http.get<any>(queryMoviesEndpoint.findByGenre + name);
+  }
 }

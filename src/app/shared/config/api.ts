@@ -24,6 +24,8 @@ export const queryMoviesEndpoint = {
   findById: environment.baseUrl + query + movieBaseUrl + path,
   findByCommerce: environment.baseUrl + query + movieBaseUrl + path + commerce + path,
   findByTitle: environment.baseUrl + query + movieBaseUrl + path + title + path,
+  findByGenre: environment.baseUrl + query + movieBaseUrl + path + genreBaseUrl + path ,
+
 }
 export const commandMoviesEndpoint = {
   create: environment.baseUrl + command + movieBaseUrl,
