@@ -14,11 +14,13 @@
         </div>
         <div class="comments-movie">
             <h2>Comentarios</h2>
-            <div class="comment" *ngFor="let comment of movie.comments">
-                <p><strong>Usuario:</strong> {{ comment.user }}</p>
-                <p><strong>Fecha:</strong> {{ comment.date | date:'dd-MM-yyyy' }}</p>
-                <p><strong>Comentario:</strong> {{ comment.comment }}</p>
-                <p><strong>Calificación:</strong> {{ comment.rating }}</p>
+            <div class="comment" *ngFor="let comment of movie.votes">
+                <div class="vote">
+                    <p><strong>Fecha:</strong>Fecha</p>
+                    <p><strong>Usuario:</strong> {{ comment.userId }}</p>
+                    <p><strong>Comentario:</strong> {{ comment.comment }}</p>
+                    <p><strong>Calificación:</strong> {{ comment.qualification }}</p>
+                </div>
             </div>
         </div>
     </div>

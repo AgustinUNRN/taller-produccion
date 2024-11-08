@@ -9,7 +9,7 @@ import { Actor } from '../../../core/models/actor';
 import { MovieFormat } from '../../../core/models/movie-format';
 import {Movie} from "../../../core/models/movie";
 import {AuthService} from "../../../core/services/auth.service";
-import {DatePipe} from "@angular/common";
+import {DatePipe, NgFor} from "@angular/common";
 import { ShoppingCartService } from '../../../core/services/shopping-cart.service';
 import { MessageService } from 'primeng/api';
 import { MovieItem } from '../../../core/models/movie-item';
@@ -19,7 +19,7 @@ import { MovieItem } from '../../../core/models/movie-item';
   selector: 'app-movie-detail',
   standalone: true,
   providers: [MessageService],
-  imports: [ButtonModule, DatePipe],
+  imports: [ButtonModule, DatePipe, NgFor],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.css',
 })
