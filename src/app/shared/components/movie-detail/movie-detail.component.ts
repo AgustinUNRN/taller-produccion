@@ -14,7 +14,6 @@ import { ShoppingCartService } from '../../../core/services/shopping-cart.servic
 import { MessageService } from 'primeng/api';
 import { MovieItem } from '../../../core/models/movie-item';
 
-
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
@@ -85,5 +84,22 @@ export class MovieDetailComponent implements OnInit {
     movieItem.movieId = movie.id;
     movieItem.imageUrl = movie.imageUrl;
     return movieItem;
+  }
+
+  getQualification(qualification: string): string {
+     switch (qualification) {
+       case 'ONE':
+         return '1';
+       case 'TWO':
+         return '2';
+       case 'THREE':
+         return '3';
+       case 'FOUR':
+         return '4';
+       case 'FIVE':
+         return '5';
+       default:
+         return '';
+     }
   }
 }

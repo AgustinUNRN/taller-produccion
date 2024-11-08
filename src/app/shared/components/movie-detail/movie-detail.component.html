@@ -16,7 +16,7 @@
             <h2>Comentarios</h2>
             <div class="comment" *ngFor="let comment of movie.votes">
                 <div class="vote-header">
-                    <p><strong>Calificación:</strong> {{ comment.qualification }}</p>
+                    <p><strong>Calificación:</strong> {{ getQualification(comment.qualification) }}</p>
                     <p><strong>Fecha:</strong> DD/MM/AAAA</p>
                 </div>
                 <div class="vote">
