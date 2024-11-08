@@ -9,21 +9,28 @@ import { Actor } from '../../../core/models/actor';
 import { MovieFormat } from '../../../core/models/movie-format';
 import {Movie} from "../../../core/models/movie";
 import {AuthService} from "../../../core/services/auth.service";
-import {DatePipe} from "@angular/common";
+import {DatePipe, NgFor} from "@angular/common";
+import { ShoppingCartService } from '../../../core/services/shopping-cart.service';
+import { MessageService } from 'primeng/api';
+import { MovieItem } from '../../../core/models/movie-item';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [ButtonModule, DatePipe],
+  providers: [MessageService],
+  imports: [ButtonModule, DatePipe, NgFor],
   templateUrl: './movie-detail.component.html',
   styleUrl: './movie-detail.component.css',
 })
 export class MovieDetailComponent implements OnInit {
   movie!: Movie;
-
+  comment: string = '';
+  rating: number = 0;
   constructor(
     private route: ActivatedRoute,
     private authService: AuthService,
+    private messageService: MessageService,
+    private shoppingCartService: ShoppingCartService,
     private movieService: MovieService
   ) {}
 
@@ -39,5 +46,60 @@ export class MovieDetailComponent implements OnInit {
       });
     }
   }
+  buyMovie() {
+    console.log('Comprar película');
+  }
 
+  submitComment() {
+    console.log('Comentario:');
+    console.log('Rating:');
+    // Aquí puedes agregar la lógica para enviar el comentario y la calificación al servidor
+  }
+
+  addToCart($event: MouseEvent, movie: Movie) {
+    const movieItem = this.createMovieItem(movie);
+    $event.stopPropagation();
+    if (this.authService.isLogged()) {
+      this.shoppingCartService
+        .addProductToCart(<string>this.authService.getUserId(), movieItem)
+        .subscribe((r) => {
+          this.shoppingCartService.amountOfProductsInCart += 1;
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Mensaje informativo',
+            detail: 'Película agregada al carrito',
+          });
+        });
+    } else {
+      this.authService.login();
+    }
+  }
+
+  private createMovieItem(movie: Movie) {
+    console.log(movie);
+    const movieItem = new MovieItem();
+    movieItem.title = movie.title;
+    movieItem.price = movie.price;
+    movieItem.quantity = 1;
+    movieItem.movieId = movie.id;
+    movieItem.imageUrl = movie.imageUrl;
+    return movieItem;
+  }
+
+  getQualification(qualification: string): string {
+     switch (qualification) {
+       case 'ONE':
+         return '1';
+       case 'TWO':
+         return '2';
+       case 'THREE':
+         return '3';
+       case 'FOUR':
+         return '4';
+       case 'FIVE':
+         return '5';
+       default:
+         return '';
+     }
+  }
 }

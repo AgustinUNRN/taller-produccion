@@ -1,0 +1,212 @@
+.movie-detail-container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: 100vh;
+    gap: 20px;
+}
+
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.image-container {
+    width: 100%;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.movie-image {
+    max-width: 100%;
+    height: auto;
+}
+
+.movie-info {
+    margin-top: 20px;
+    background-color: #f9f9f92d;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.movie-info {
+    background-color: #f9f9f92d;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.movie-info h1 {
+    margin-bottom: 10px;
+}
+
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    width: 500px;
+}
+
+.right-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: #f9f9f92d;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.right-content h1 {
+    margin-bottom: 10px;
+}
+
+.right-content p {
+    margin-bottom: 10px;
+}
+
+.right-content button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.right-content button:hover {
+    background-color: #22d3ee;
+}
+
+.synopsis {
+    margin-top: 20px;
+    background-color: #f9f9f92d;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.synopsis h2 {
+    margin-bottom: 10px;
+}
+
+.comments-section {
+    margin-top: 20px;
+    background-color: #f9f9f92d;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.comments-section textarea {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.rating {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.rating label {
+    cursor: pointer;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating .star {
+    font-size: 24px;
+    color: #ccc;
+    margin: 0 5px;
+}
+
+.rating .star.filled {
+    color: #ffd700;
+}
+
+.comments-section button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.comments-section button:hover {
+    background-color: #22d3ee;
+}
+
+.comments-movie {
+    margin-top: 20px;
+    background-color: #f9f9f92d;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.comments {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    background-color: #f9f9f92d;
+}
+.vote {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-top: 10px;
+    background-color: #f9f9f92d;
+    padding: 10px;
+    border-radius: 4px;
+}
+.vote-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.rating-box {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.rating-box label {
+    margin-bottom: 5px;
+}
+
+.rating-box select {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.button-spacing {
+    margin-right: 10px;
+    /* Ajusta el valor según sea necesario */
+}
+
+.second-button {
+    margin-top: 20px;
+    /* Ajusta el valor según sea necesario */
+}

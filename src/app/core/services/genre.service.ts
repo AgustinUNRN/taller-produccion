@@ -10,20 +10,15 @@ import {commandGenreEndpoint, queryGenreEndpoint} from '../../shared/config/api'
   providedIn: 'root',
 })
 export class GenreService {
-
+  genres: Genre[] = [];
 
   // private apiUrl = 'https://api-gateway-url.com/generos'; // Reemplaza con la URL de tu API Gateway
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {}
 
-  getGeneros(): Observable<Genre[]> {
-    return this.http.get<Genre[]>(queryGenreEndpoint.findAll);
-  }
-
-  /*getGeneros(): Observable<any> {
+  getGeneros(): Observable<any> {
     return this.http.get(queryGenreEndpoint.findAll);
-  }*/
+  }
   get(id: string): Observable<Genre> {
     return this.http.get<Genre>(queryGenreEndpoint.findById + id);
   }

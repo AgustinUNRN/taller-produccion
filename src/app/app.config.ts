@@ -14,16 +14,18 @@ import {KeycloakBearerInterceptorProvider, KeycloakInitializerProvider} from "./
 import {KeycloakService} from "keycloak-angular";
 import localeEs from '@angular/common/locales/es-AR';
 registerLocaleData(localeEs);
+registerLocaleData(localeEs, 'AR');
 
 export const appConfig: ApplicationConfig = {
   providers: [
+
     //provideEnvironmentNgxMask(),
     BrowserModule,
     BrowserAnimationsModule,
     importProvidersFrom(BrowserAnimationsModule),
     {provide: Window, useValue: window},
     {provide: PrimeNGConfig, useValue: primeNgTraslation()},
-    {provide: MAT_DATE_LOCALE, useValue: 'es-ES'},
+    {provide: MAT_DATE_LOCALE, useValue: 'AR'},
     KeycloakService,
     DatePipe,
     provideRouter(routes, withPreloading(PreloadAllModules),withHashLocation()),
