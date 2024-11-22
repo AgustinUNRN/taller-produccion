@@ -5,12 +5,14 @@
         @if (this.authService.sidenavFiltersVisible) {
           <i class="pi pi-chip-remove-icon"></i>
           <app-sidenav-filters></app-sidenav-filters>
+                  <p-button class="ml-1" matTooltip="Limpiar filtro" icon="pi pi-filter-slash" [raised]="true"
+                    (click)="cleanFilter()"></p-button>
+
         } @else {
           <p-button matTooltip="Volver al catalogo" icon="pi pi-home" [raised]="true" (click)="goBack()"></p-button>
 
         }
 
-        <p-button class="ml-1" matTooltip="Limpiar filtro" icon="pi pi-filter-slash" [raised]="true" (click)="cleanFilter()"></p-button>
 
       </div>
       <div class="p-toolbar-group-center">
