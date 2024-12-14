@@ -143,4 +143,8 @@ export class RootingBrowserNavComponent implements OnInit {
     this.title = '';
     this.findByPage();
   }
+
+  goToHistorySale() {
+      this.router.navigate(['/pages/sales/history']).then();
+  }
 }

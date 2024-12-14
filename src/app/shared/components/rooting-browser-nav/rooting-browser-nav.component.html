@@ -38,6 +38,9 @@
              (click)="gotToCartDetail()"
              [value]="shoppingCartService.amountOfProductsInCart"
              matTooltip="Ver el carrito"></i>
+          <i class="pi pi-cart-arrow-down mr-4 p-text-secondary cursor-pointer" pBadge style="font-size: 1rem"
+             (click)="goToHistorySale()"
+             matTooltip="Mis compras"></i>
           <p-button label="Cerrar Sesión" [outlined]="true" class="action-icon change-color" (click)="logOut()" matTooltip="Cerrar Sesión"/>
         }
 

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {Button} from "primeng/button";
 import {MatLabel, MatPrefix} from "@angular/material/form-field";
 import {ShoppingCart} from "../../core/models/shopping-cart";
@@ -12,6 +12,8 @@ import {MovieService} from "../../core/services/movie.service";
 import {MovieItem} from "../../core/models/movie-item";
 import {MessageService} from "primeng/api";
 import {ToastModule} from "primeng/toast";
+import {MAT_DIALOG_DATA, MatDialog} from "@angular/material/dialog";
+import {DetailPayComponent} from "../detail-pay/detail-pay.component";
 
 @Component({
   selector: 'app-detail-shopping-cart',
@@ -31,6 +33,23 @@ import {ToastModule} from "primeng/toast";
 })
 export class DetailShoppingCartComponent implements OnInit {
   shoppingCart: ShoppingCart = new ShoppingCart();
+  readonly dialog = inject(MatDialog);
+
+  openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    this.dialog.open(DetailPayComponent, {
+      enterAnimationDuration,
+      exitAnimationDuration,
+    }).afterClosed().subscribe(r => {
+      console.log(r);
+      if (r) {
+        this.messageService.add({severity: 'success', summary: 'Success', detail: 'Compra realizada con éxito'});
+        //refhresh page by document dom
+        setTimeout(() => {
+          document.location.reload();
+        }, 1000)
+      }
+    });
+  }
 
   constructor(private shoppingCartService: ShoppingCartService,
               protected router: Router,
@@ -49,26 +68,33 @@ export class DetailShoppingCartComponent implements OnInit {
   }
 
   executeAction(amount: number, movieItem: MovieItem) {
-    console.log(amount);
-    console.log(movieItem);
-    if(movieItem.quantity > amount){
-      this.shoppingCartService.reduceStockMovieItem(this.shoppingCart.id, movieItem).subscribe(()=>{
-        this.messageService.add({severity:'success', summary:'Success', detail:'Item reducido del carrito'});
+    if (movieItem.quantity > amount) {
+      this.shoppingCartService.reduceStockMovieItem(this.shoppingCart.id, movieItem).subscribe(() => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Mensaje informativo',
+          detail: 'Item reducido del carrito'
+        });
         this.shoppingCartService.amountOfProductsInCart = this.shoppingCartService.amountOfProductsInCart - 1;
         this.ngOnInit();
       });
     } else {
-      this.shoppingCartService.incrementMovieItem(this.shoppingCart.id, movieItem).subscribe(()=>{
-        this.messageService.add({severity:'success', summary:'Success', detail:'Item agregado al carrito'});
+      this.shoppingCartService.incrementMovieItem(this.shoppingCart.id, movieItem).subscribe(() => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Mensaje informativo',
+          detail: 'Item agregado al carrito'
+        });
         this.shoppingCartService.amountOfProductsInCart = this.shoppingCartService.amountOfProductsInCart + 1;
         this.ngOnInit();
       });
-    }}
+    }
+  }
 
 
   deleteMovieItem(movieItem: MovieItem) {
-    this.shoppingCartService.deleteMovieItem(this.shoppingCart.id, movieItem).subscribe(()=> {
-      this.messageService.add({severity:'success', summary:'Success', detail:'Item eliminado del carrito'});
+    this.shoppingCartService.deleteMovieItem(this.shoppingCart.id, movieItem).subscribe(() => {
+      this.messageService.add({severity: 'success', summary: 'Success', detail: 'Item eliminado del carrito'});
       this.shoppingCartService.getAmountOfProductsInCart(this.authService.getUserId()).subscribe(amount => {
         this.shoppingCartService.amountOfProductsInCart = amount;
       });
@@ -77,11 +103,17 @@ export class DetailShoppingCartComponent implements OnInit {
   }
 
   pay() {
-    if(this.shoppingCart.movieItems.length === 0){
-      this.messageService.add({severity:'error', summary:'Error', detail:'No hay items en el carrito'});
+    if (this.shoppingCart.movieItems.length === 0) {
+      this.messageService.add({severity: 'error', summary: 'Error', detail: 'No hay items en el carrito'});
       return;
     }
-    this.messageService.add({severity:'success', summary:'Success', detail:'Enviando a la página de pago...'});
+    this.messageService.add({severity: 'success', summary: 'Cargando', detail: 'Enviando a la página de pago...'});
+    //wait for two seconds
+    setTimeout(() => {
+      this.openDialog('0.5s', '0.5s');
+    }, 1);
+
+
     //this.router.navigate(['/pay']).then();
 
   }

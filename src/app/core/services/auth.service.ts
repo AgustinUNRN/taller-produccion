@@ -45,4 +45,19 @@ export class AuthService {
   getUserId() {
     return this.getToken()?.sub;
   }
+
+  getName() {
+    return this.getToken()[`given_name`];
+  }
+  getLastname() {
+    return this.getToken()[`family_name`];
+  }
+
+  getEmail() {
+    return this.getToken()[`email`];
+  }
+
+  getUsername() {
+    return this.getToken()[`preferred_username`];
+  }
 }
