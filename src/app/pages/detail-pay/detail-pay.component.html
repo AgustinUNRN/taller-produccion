@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Comprar peliculas</h2>
+<mat-dialog-content>
+  <p-fieldset legend="Datos de la persona de contacto">
+    <form>
+      <mat-form-field class="example-full-width">
+        <mat-label>Nombre</mat-label>
+        <input matInput placeholder="Nombre" [value]="authService.getName()" [readOnly]="true">
+      </mat-form-field>
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Apellido</mat-label>
+        <input matInput placeholder="Apellido" [value]="authService.getLastname()" readonly>
+      </mat-form-field>
+      <mat-form-field class="example-full-width">
+        <mat-label>Email</mat-label>
+        <input matInput placeholder="Apellido" [value]="authService.getEmail()" readonly>
+      </mat-form-field>
+      <mat-form-field class="example-full-width">
+        <mat-label>Nombre de usuario</mat-label>
+        <input matInput placeholder="Nombre de usuario" [value]="authService.getUsername()" readonly>
+      </mat-form-field>
+    </form>
+  </p-fieldset>
+
+  <p-fieldset legend="Datos de la compra">
+    <mat-list role="list">
+      @for (tin of this.shoppingCart.movieItems; track tin) {
+        <mat-list-item class="bg-white">{{ tin.quantity }} pelicula{{ getPlural(tin) }} de {{ tin.title }}
+        </mat-list-item>
+      }
+    </mat-list>
+    <p-fieldset legend="Monto total">
+      <mat-label>{{ this.shoppingCart.price | currency:'$':'symbol':'3.2-2':'ar' }}</mat-label>
+    </p-fieldset>
+  </p-fieldset>
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>Cancelar</button>
+    <button mat-button mat-dialog-close cdkFocusInitial (click)="generateSale()">Generar compra</button>
+  </mat-dialog-actions>
